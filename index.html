@@ -339,7 +339,7 @@ $('maisonSave').addEventListener('click',()=>w(()=>db.doc('info/maison').set({te
 $('mForm').addEventListener('submit',e=>{e.preventDefault();if(!need())return;const text=$('mText').value.trim();if(!text)return;w(()=>db.collection('msgs').add({who:me,text,at:Date.now()})).then(()=>$('mText').value='')});
 
 /* connexion : base Supabase (aucun compte requis pour les invité·es) */
-const SB_URL='https://uyeaylcjifntvgjkuqjk.supabase.co',SB_KEY='sb_publishable_VsyLd3cLhYGZlE6DCGiZ5A_YcSBHGz8';
+const SB_URL='https://nadfwvvdjiampkjrdenk.supabase.co',SB_KEY='sb_publishable_XuXqUBZeNLSHQWM0GUhtlQ_ozS4eMel';
 const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let last='',failN=0;
