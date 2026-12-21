@@ -123,7 +123,7 @@ footer{background:var(--blue);color:#e4d6ec;font-size:15px;text-align:center}
 <svg class="deco spark float" style="width:28px;top:30%;right:28%;animation-delay:-4s" viewBox="0 0 24 24"><use href="#sp"/></svg>
 <div class="wrap">
 <h1>2027</h1>
-<p class="sub">Le QG du réveillon à Beausemblant. Sept ami·es, une maison, à partir de 20h le 31 décembre, et tout le 1er janvier. Il ne manque plus que tes réponses.</p>
+<p class="sub">Le QG du réveillon à Beausemblant. Sept ami·es, une maison, du 31 décembre à 20h au samedi 2 janvier. Il ne manque plus que tes réponses.</p>
 <a class="round" href="#questionnaire">Je remplis mon dossier</a>
 <div class="count" id="count" aria-live="polite"></div>
 <a class="down" href="#intro">Descendre ↓</a>
@@ -162,13 +162,14 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 </div></section>
 <section class="band" id="activites" style="padding-top:0"><div class="wrap">
 <h2>Étape 2 : coche les activités qui te tentent</h2>
-<p class="mute" style="max-width:66ch">Coche autant de cases que tu veux. Une idée qui manque ? Ajoute‑la en bas, elle entre dans le vote. Tout est validé avec le bouton « Envoyer mon dossier » à la fin. Pas encore de planning : on regarde d'abord ce qui plaît. On arrive le 31 au soir : les sorties se feront donc le vendredi 1er janvier, et celles qui sont fermées ce jour‑là ont été retirées. Toutes sont à 30 minutes de route maximum. Ouvertures vérifiées en novembre et décembre 2026, à reconfirmer avant d'y aller.</p>
+<p class="mute" style="max-width:66ch">Coche autant de cases que tu veux. Une idée qui manque ? Ajoute‑la en bas, elle entre dans le vote. Tout est validé avec le bouton « Envoyer mon dossier » à la fin. Pas encore de planning : on regarde d'abord ce qui plaît. On arrive le 31 au soir : les sorties se feront le vendredi 1er ou le samedi 2 janvier. Certains lieux sont fermés le 1er, c'est indiqué sur chaque carte. Toutes sont à 30 minutes de route maximum. Ouvertures vérifiées en novembre et décembre 2026, à reconfirmer avant d'y aller.</p>
 <div id="acts"></div>
 <div class="card" style="margin-top:22px"><h3 style="margin-bottom:10px">Une autre idée ? Ajoute‑la au vote</h3>
 <form class="form" id="aForm"><label>Activité<input id="aTitle" required maxlength="80"></label><label>En deux mots<input id="aDesc" maxlength="160"></label><button type="submit">Ajouter</button></form></div>
 </div></section>
 <section class="band" id="repas" style="padding-top:0"><div class="wrap">
-<h2>Étape 3 : le dîner du 31</h2>
+<h2>Étape 3 : les repas</h2>
+<h3 style="font-size:28px;margin-top:8px">Le dîner du 31</h3>
 <p class="mute" style="max-width:66ch">Deux propositions pour le soir du réveillon. Choisis ta préférée, et note ici tes allergies : c'est le seul endroit où on te les demande.</p>
 <div class="qgrid">
 <div class="q"><h3>Raclette ou surprise ?</h3><p class="h">Une seule réponse.</p><div class="opts">
@@ -176,6 +177,10 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <label class="opt"><input type="radio" name="meal31" value="Repas surprise de Béné"><span>Repas surprise organisé par Béné</span></label></div></div>
 <div class="q"><h3>Allergies et aversions</h3><p class="h">Pour que personne ne dîne de pain sec.</p><input id="pDiet" maxlength="100" placeholder="ex. pas de fruits de mer, allergie aux noix"></div>
 </div>
+<h3 style="font-size:28px;margin-top:40px">Le 1er et le 2 janvier : des idées à partager</h3>
+<p class="mute" style="max-width:66ch">Brunch, entrées, plats et desserts pour les deux jours qui suivent le réveillon. Coche ce qui te fait envie, et ajoute ton idée si elle manque. On fera la liste de courses à partir des plus cochées.</p>
+<div id="meals"></div>
+<div class="card" style="margin-top:18px"><form class="form" id="mealForm"><label>Ton idée de plat<input id="mealTitle" required maxlength="100" placeholder="ex. le tiramisu de ma tante"></label><label>C'est pour<select id="mealCat"><option>Brunch</option><option>Entrées</option><option selected>Plats</option><option>Desserts</option></select></label><button type="submit">Ajouter</button></form></div>
 <div class="center" style="margin-top:34px"><p class="mute" id="pendTxt" style="margin:0 0 12px">Dernière étape : tout est enregistré quand tu cliques ici.</p><button type="submit" form="pForm" class="mint" style="font-size:24px;padding:18px 38px;box-shadow:0 6px 0 #3f8f63">Envoyer mon dossier</button></div>
 </div></section>
 
@@ -188,7 +193,8 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <div class="card"><div class="mute">En cuisine</div><div class="big" id="cookers">Personne encore</div></div>
 <div class="card"><div class="mute">Ont tenté de fuir la cuisine</div><div class="big" id="plonge">Personne encore</div></div>
 <div class="card"><div class="mute">Allergies et aversions</div><div id="diets">Aucune signalée.</div></div>
-<div class="card"><div class="mute">Dîner du 31</div><div id="mealVote">Pas encore de vote.</div></div></div>
+<div class="card"><div class="mute">Dîner du 31</div><div id="mealVote">Pas encore de vote.</div></div>
+<div class="card"><div class="mute">Idées repas les plus cochées</div><div id="mealTop">Rien de coché pour l'instant.</div></div></div>
 <h3 style="font-size:28px;margin-top:34px">Le récap des votes d'activités</h3><p style="color:#e4d6ec;margin:4px 0 12px">Toutes les activités, de la plus votée à la moins votée.</p><div class="card recap" style="color:var(--ink);padding:8px 18px"><table><thead><tr><th>#</th><th>Activité</th><th>Où</th><th>Votes</th><th>Qui a voté</th></tr></thead><tbody id="podList"></tbody></table></div>
 </div></section>
 <div class="scal"></div>
@@ -201,7 +207,7 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <h2>Infos pratiques</h2>
 <div class="cards" style="margin-top:16px">
 <div class="card"><div class="mute">Adresse</div><div class="big">Rue du Monument<br>26240 Beausemblant</div><p><a href="https://www.openstreetmap.org/search?query=Rue%20du%20Monument%2C%2026240%20Beausemblant" target="_blank" rel="noopener">Voir sur la carte</a></p></div>
-<div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. vers 20h → vendredi 1er janv.</div></div>
+<div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. vers 20h → samedi 2 janv.</div></div>
 <div class="card"><div class="mute">Les besoins, et qui s'en charge</div><div id="bringSum">Rien de coché pour l'instant.</div></div>
 </div>
 <div class="card" style="margin-top:16px"><h3>La maison</h3><p class="mute">Chambres, couchages, Wi‑Fi, clés, parking : à compléter par qui sait.</p><textarea id="maison" maxlength="3000"></textarea><div style="margin-top:10px"><button id="maisonSave">Enregistrer</button> <span class="src" id="maisonMeta"></span></div></div>
@@ -229,15 +235,24 @@ let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show'
 const S={people:[],votes:[],acts:[],meals:[],msgs:[],exp:[],maison:null};
 let db=null,me=lsGet('nye-me'),cook='';
 
+const MEALS=[
+{cat:'Brunch',items:[{id:'m-pancakes',t:'Pancakes et sirop d\'érable'},{id:'m-oeufs',t:'Œufs brouillés et bacon'},{id:'m-viennoiseries',t:'Viennoiseries et pain frais'},{id:'m-jus',t:'Jus d\'orange pressé et café à volonté'}]},
+{cat:'Entrées',items:[{id:'m-veloute',t:'Velouté de butternut'},{id:'m-gougeres',t:'Gougères au comté'},{id:'m-houmous',t:'Houmous et légumes à croquer'},{id:'m-endives',t:'Salade d\'endives, noix et bleu'},{id:'m-pate',t:'Pâté en croûte et cornichons'}]},
+{cat:'Plats',items:[{id:'m-ravioles',t:'Ravioles du Dauphiné gratinées',d:'Une spécialité de la Drôme.'},{id:'m-gratin',t:'Gratin dauphinois'},{id:'m-lasagnes',t:'Lasagnes géantes'},{id:'m-chili',t:'Chili con ou sin carne'},{id:'m-potaufeu',t:'Pot‑au‑feu'},{id:'m-tartiflette',t:'Tartiflette'}]},
+{cat:'Desserts',items:[{id:'m-pogne',t:'Pogne de Romans',d:'La brioche à la fleur d\'oranger de la Drôme.'},{id:'m-tatin',t:'Tarte tatin'},{id:'m-mousse',t:'Mousse au chocolat géante'},{id:'m-oranges',t:'Salade d\'oranges à la cannelle'},{id:'m-galette',t:'Galette des rois, un peu en avance'}]}];
 const SKILLS=['Apéro qui claque','Plat principal','Desserts','Brunch','Cocktails','Je sais acheter du pain'];
 const BRING=['Enceinte','Jeux de société','Guirlandes et déco','Appareil à raclette','Déguisements','Appareil photo','Vin du coin','Matelas gonflable'];
 const FETE=['Tisane et plaid dès 22h.','Je tiens jusqu\'à minuit et demi, promis.','Curseur au milieu : raisonnable mais motivé·e.','Je danse, je chante, je range un peu.','Dernier·e debout, premier·e au brunch.'];
 const ACTS=[
 {cat:'Sortir dans le coin',items:[
-{id:'lumieres',r:'25 min',t:'Safari de Peaugres et Lumières Sauvages',d:'Wow Safari Peaugres (Ardèche) : sculptures lumineuses à la nuit tombée. Du 21 déc. 2026 au 3 janv. 2027, le parc est annoncé ouvert tous les jours de 11h à 20h, 1er janvier compris. Entrée impossible après 16h.',s:'Ardèche Grand Air',u:'https://www.ardechegrandair.com/activites/206103_safari-de-peaugres/'},
+{id:'lumieres',r:'25 min',t:'Safari de Peaugres et Lumières Sauvages',d:'Wow Safari Peaugres (Ardèche) : sculptures lumineuses à la nuit tombée. Du 21 déc. 2026 au 3 janv. 2027, le parc est annoncé ouvert tous les jours de 11h à 20h, 1er et 2 janvier compris. Entrée impossible après 16h.',s:'Ardèche Grand Air',u:'https://www.ardechegrandair.com/activites/206103_safari-de-peaugres/'},
 {id:'diane',r:'Saint‑Vallier, à côté',t:'Jeu de piste à Saint‑Vallier',d:'« Les bijoux de Diane de Poitiers », gratuit sur l\'application Baludik, départ du Champ de Mars.',s:'Baludik',u:'https://baludik.fr/parcours/5122-the-jewels-of-diane-de-poitiers/'},
 {id:'viarhona',r:'Saint‑Vallier, à côté',t:'Balade ou vélo sur la ViaRhôna',d:'Voie verte le long du Rhône entre Sablons, Saint‑Vallier et Sarras. Idéal pour la promenade digestive.',s:'France Vélo Tourisme',u:'https://www.francevelotourisme.com/itineraire/viarhona-eurovelo-17/sablons-tournon-sur-rhone'},
-{id:'rando',r:'Départ à Saint‑Vallier',t:'Rando du plateau de Blacheronde',d:'Boucle depuis Saint‑Vallier qui monte au plateau et passe par la Combe de Laye et le village de Beausemblant.',s:'Visorando',u:'https://www.visorando.com/randonnee-de-saint-vallier-a-beausemblant-par-le-p/'}]},
+{id:'rando',r:'Départ à Saint‑Vallier',t:'Rando du plateau de Blacheronde',d:'Boucle depuis Saint‑Vallier qui monte au plateau et passe par la Combe de Laye et le village de Beausemblant.',s:'Visorando',u:'https://www.visorando.com/randonnee-de-saint-vallier-a-beausemblant-par-le-p/'},
+{id:'palais',r:'28 min',t:'Palais idéal du Facteur Cheval',d:'Hauterives. Ouvert toute l\'année sauf le 25 déc., le 1er janv. et du 15 au 31 janv. ; en janvier de 9h30 à 16h30. Jouable le samedi 2.',s:'Guide de visite du Palais idéal',u:'https://www.facteurcheval.com'},
+{id:'choco',r:'27 min',t:'Cité du Chocolat Valrhona',d:'Tain‑l\'Hermitage. Parcours dégustation, ateliers pâtisserie sur réservation. Fermée le 1er janvier, ouverte le samedi 2.',s:'Cité du Chocolat',u:'https://citeduchocolat.com'},
+{id:'cave',r:'27 min',t:'Cave de Tain et colline de l\'Hermitage',d:'Boutique ouverte le 31 déc. et le samedi 2 janv., fermée le 1er. Dégustation au sommet de la colline sur réservation pour les groupes privés.',s:'Cave de Tain',u:'https://cavedetain.com'},
+{id:'marche',r:'27 min',t:'Marché de Tain le samedi matin',d:'Le 2 janvier tombe un samedi : de quoi remplir le frigo. Tenue du marché ce jour‑là à confirmer auprès de la mairie.',s:'ViaRhôna, fiche étape',u:'https://www.viarhona.com/sites/viarhona/files/etape_pdf/fr/viarhona-sablons-sarras-a-tournon-sur-rhone-glun.pdf'}]},
 {cat:'À la maison',items:[
 {id:'phosphore',t:'Apéro Escape Game par Phosphore',d:'Un escape game à l\'heure de l\'apéro, conçu par Phosphore, à jouer sur place.'},
 {id:'capsule',t:'Capsule temporelle 2027',d:'Une lettre à soi‑même et trois pronostics chacun·e. On scelle la boîte, on la rouvre au nouvel an 2028.'},
@@ -252,7 +267,7 @@ const ACTS=[
 const ALLACTS=()=>[...ACTS.flatMap(c=>c.items),...S.acts.map(a=>({id:'u-'+a.id,t:a.title,d:a.desc,by:a.by}))];
 
 /* habillage */
-const tk='On s\'organise enfin ★ 31 déc. 20h → 1er janv. ★ Beausemblant ★ Champagne et plaids ★ ';$('tick').textContent=tk.repeat(6);$('tick2').textContent='3, 2, 1… bonne année les ami·es ★ Champagne au frais ★ Paillettes en option ★ '.repeat(6);
+const tk='On s\'organise enfin ★ 31 déc. 20h → 2 janv. ★ Beausemblant ★ Champagne et plaids ★ ';$('tick').textContent=tk.repeat(6);$('tick2').textContent='3, 2, 1… bonne année les ami·es ★ Champagne au frais ★ Paillettes en option ★ '.repeat(6);
 const target=Date.UTC(2026,11,31,23,0,0);
 const tick=()=>{const d=Math.max(0,target-Date.now()),j=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60;
 $('count').innerHTML=d?[[j,'jours'],[h,'heures'],[m,'minutes']].map(([v,l],i)=>`<div class="flower" style="--c:${['#e4d6ec','#79d99c','#f6f1e3'][i]}"><div><b>${v}</b><span>${l}</span></div></div>`).join(''):'<div class="flower" style="--c:#79d99c;width:180px;height:180px"><b>Bonne année</b></div>'};
@@ -312,7 +327,11 @@ $('acts').innerHTML=ACTS.map(c=>`<div class="cat">${star}<h3 style="font-size:28
 `<div class="cat">${star}<h3 style="font-size:28px">Vos propositions</h3></div><div class="acts">${user.length?user.map(a=>card(a,'acts')).join(''):'<p class="mute">Aucune pour l\'instant. Le questionnaire et le formulaire ci‑dessous les ajoutent ici.</p>'}</div>`;
 const rows=[...ACTS.flatMap(c=>c.items.map(a=>({...a,cat:c.cat}))),...S.acts.map(a=>({id:'u-'+a.id,t:a.title,cat:'Vos propositions'}))].map(a=>({...a,v:voters('acts',a.id)})).sort((x,y)=>y.v.length-x.v.length||x.t.localeCompare(y.t,'fr'));const mx=Math.max(1,S.people.length,...rows.map(r=>r.v.length));
 $('podList').innerHTML=rows.map((a,i)=>`<tr class="${a.v.length?'':'zero'}"><td class="rk">${a.v.length?1+rows.filter(r=>r.v.length>a.v.length).length:'·'}</td><td><b>${esc(a.t)}</b></td><td class="src">${esc(a.cat==='Sortir dans le coin'?(a.r||'Dans le coin'):a.cat==='À la maison'?'À la maison':'Proposition')}</td><td class="vt"><span class="bar"><i style="width:${a.v.length/mx*100}%"></i></span><b>${a.v.length}</b></td><td>${a.v.length?a.v.map(x=>`<span class="chip">${esc(x)}</span>`).join(''):'<span class="src">Personne pour l\'instant</span>'}</td></tr>`).join('')}
-function rMeals(){const c=S.people.filter(p=>p.cook).map(p=>p.name),pl=S.people.filter(p=>p.fled).map(p=>p.name);
+function rMeals(){const um=S.meals.map(m=>({id:'u-'+m.id,t:m.title,d:m.by?'Idée de '+m.by:'',cat:m.cat||'Plats'}));
+$('meals').innerHTML=MEALS.map(c=>{const it=[...c.items,...um.filter(m=>m.cat===c.cat)];return `<div class="cat">${star}<h3 style="font-size:24px">${c.cat}</h3></div><div class="acts">${it.map(a=>card(a,'meals')).join('')}</div>`}).join('');
+const allm=[...MEALS.flatMap(c=>c.items),...um].map(a=>({...a,v:voters('meals',a.id)})).filter(a=>a.v.length).sort((x,y)=>y.v.length-x.v.length||x.t.localeCompare(y.t,'fr')).slice(0,8);
+$('mealTop').innerHTML=allm.length?allm.map(a=>`<b>${esc(a.t)}</b> : ${a.v.length}`).join('<br>'):'Rien de coché pour l\'instant.';
+const c=S.people.filter(p=>p.cook).map(p=>p.name),pl=S.people.filter(p=>p.fled).map(p=>p.name);
 $('cookers').textContent=c.length?c.join(', '):'Personne encore';$('plonge').textContent=pl.length?pl.join(', '):'Personne encore';
 const d=S.people.filter(p=>p.diet);$('diets').innerHTML=d.length?d.map(p=>`<b>${esc(p.name)}</b> : ${esc(p.diet)}`).join('<br>'):'Aucune signalée.';
 const mv=['Raclette','Repas surprise de Béné'].map(o=>{const w=S.people.filter(p=>p.meal31===o).map(p=>p.name);return `<b>${o==='Raclette'?'Raclette':'Repas surprise de Béné'}</b> : ${w.length}${w.length?' ('+esc(w.join(', '))+')':''}`});$('mealVote').innerHTML=S.people.some(p=>p.meal31)?mv.join('<br>'):'Pas encore de vote.';}
@@ -335,6 +354,8 @@ all();location.hash='reponses'});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.k){pend[t.dataset.k][t.dataset.id]=t.checked;t.closest('.act').classList.toggle('on',t.checked);pendInfo()}});
 $('aForm').addEventListener('submit',e=>{e.preventDefault();const title=$('aTitle').value.trim();if(!title)return;const by=me||$('pName').value.trim()||'?';
 w(async()=>{const r=await db.collection('acts').add({title,desc:$('aDesc').value.trim(),by,at:Date.now()});pend.acts['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('aTitle').value='';$('aDesc').value=''})});
+$('mealForm').addEventListener('submit',e=>{e.preventDefault();const title=$('mealTitle').value.trim();if(!title)return;const by=me||$('pName').value.trim()||'?';
+w(async()=>{const r=await db.collection('meals').add({title,cat:$('mealCat').value,by,at:Date.now()});pend.meals['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('mealTitle').value=''})});
 $('maisonSave').addEventListener('click',()=>w(()=>db.doc('info/maison').set({text:$('maison').value,by:me||'?'}),'Note enregistrée'));
 $('mForm').addEventListener('submit',e=>{e.preventDefault();if(!need())return;const text=$('mText').value.trim();if(!text)return;w(()=>db.collection('msgs').add({who:me,text,at:Date.now()})).then(()=>$('mText').value='')});
 
