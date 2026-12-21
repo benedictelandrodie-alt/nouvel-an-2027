@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvel an 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lilita+One&family=Zilla+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: drôle, complice, comme un café coworking qui organise une fête entre ami·es
+   IDEA: un QG du réveillon façon carnet de fête en ligne, ciel pervenche, nuages et étoiles
+   PICTURE: titre gonflé dans le ciel, nuages lilas, étoiles menthe, bouton rond menthe
+   COLOUR and TYPE: pervenche #5157a8, crème #f6f1e3, lilas #e4d6ec, menthe #79d99c ; Bagel Fat One, Lilita One, Zilla Slab
+   LAYOUT: bandes pleine largeur séparées par des festons, bandeau défilant, cartes en nuage et fleurs */
+:root{color-scheme:light dark;--blue:#5157a8;--navy:light-dark(#2b2d6b,#e9e6ff);--cream:light-dark(#f6f1e3,#1d1e4a);--card:light-dark(#fffdf6,#2a2c66);--lilac:light-dark(#e4d6ec,#4a3f78);--mint:#79d99c;--ink:light-dark(#2b2d6b,#f2eefc);--mute:light-dark(#5d5f93,#b9b6e6);--line:light-dark(#d9cfe6,#3f418a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.down{display:block;width:max-content;margin:22px auto 0;color:#f6f1e3;text-decoration:none;font:400 15px "Lilita One",sans-serif;text-transform:uppercase;position:relative;z-index:2;animation:fl 2.4s ease-in-out infinite}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 "Zilla Slab",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h2{font:400 clamp(34px,5vw,52px)/1 "Lilita One",sans-serif;text-transform:uppercase;color:var(--navy)}
+h3{font:400 22px/1.1 "Lilita One",sans-serif}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto;position:relative}
+.blue{background:var(--blue);color:#f6f1e3}.blue h2{color:#f6f1e3}
+.scal{height:34px;background:radial-gradient(circle at 50% 0,var(--blue) 26px,transparent 27px) 0 0/56px 34px repeat-x,var(--cream)}
+.scal.up{background:radial-gradient(circle at 50% 100%,var(--blue) 26px,transparent 27px) 0 0/56px 34px repeat-x,var(--cream)}
+.hero{background:var(--blue);color:#f6f1e3;position:relative;overflow:hidden;padding:clamp(70px,9vw,120px) max(5vw,16px) clamp(40px,6vw,70px)}
+.hero h1{font:400 clamp(64px,15vw,190px)/.9 "Bagel Fat One",sans-serif;color:#f6f1e3;text-align:center;position:relative;z-index:2}
+.hero .sub{text-align:center;font-size:clamp(18px,2.2vw,22px);max-width:36ch;margin:18px auto 0;position:relative;z-index:2}
+.deco{position:absolute;pointer-events:none}
+@media(min-width:1100px){.q-wide{grid-column:span 2}}
+.cloud{fill:#e4d6ec}.spark{fill:var(--mint)}
+.float{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.float,.tick{animation:none!important}}
+.round{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:var(--mint);color:#2b2d6b;font:400 21px/1.05 "Lilita One",sans-serif;text-transform:uppercase;text-decoration:none;text-align:center;margin:28px auto 0;position:relative;z-index:2;box-shadow:0 8px 0 #3f8f63;transition:transform .2s}
+.round:hover{transform:rotate(-6deg) scale(1.04)}
+.count{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;position:relative;z-index:2}
+.flower{--c:#e4d6ec;width:104px;height:104px;display:grid;place-items:center;text-align:center;color:#2b2d6b;background:radial-gradient(circle at 31% 31%,var(--c) 30%,#0000 30.5%),radial-gradient(circle at 69% 31%,var(--c) 30%,#0000 30.5%),radial-gradient(circle at 31% 69%,var(--c) 30%,#0000 30.5%),radial-gradient(circle at 69% 69%,var(--c) 30%,#0000 30.5%),radial-gradient(circle,var(--c) 38%,#0000 38.5%)}
+.flower b{display:block;font:400 30px/1 "Lilita One",sans-serif}.flower span{font-size:13px}
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#f6f1e3}
+nav .wrap{display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:6px max(5vw,16px)}
+nav a{text-decoration:none;font:400 15px "Lilita One",sans-serif;text-transform:uppercase;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
+nav a:hover{background:#ffffff22}
+.me{margin-inline-start:auto;display:flex;gap:8px;align-items:center;font-size:15px}
+.me select{width:auto;background:var(--mint);color:#2b2d6b;border:0;font-weight:600}
+.ticker{background:var(--mint);color:#2b2d6b;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:3px solid #2b2d6b}
+.tick{display:inline-block;font:400 clamp(24px,3.4vw,38px)/1 "Lilita One",sans-serif;text-transform:uppercase;animation:tk 30s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.bubble{background:var(--lilac);border-radius:28px;padding:22px 26px;max-width:620px;margin:0 auto;text-align:center;position:relative}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button{font:400 17px "Lilita One",sans-serif;text-transform:uppercase;border:0;border-radius:999px;padding:11px 20px;min-height:46px;cursor:pointer;background:var(--blue);color:#f6f1e3}
+button.mint{background:var(--mint);color:#2b2d6b}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.q{background:var(--card);border-radius:28px;padding:22px;border:2px solid var(--line)}
+.qgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.q h3{margin-bottom:4px}.q p.h{margin:0 0 12px;color:var(--mute);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.opt input:checked+span{background:var(--blue);color:#f6f1e3;border-color:var(--blue)}
+.opt input.warn:checked+span{background:#e5484d;color:#fff;border-color:#e5484d;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.warnmsg{margin:8px 0 0;min-height:1.4em;color:#e5484d;font-weight:600;font-size:15px}
+.opt input:focus-visible+span{outline:3px solid var(--mint);outline-offset:2px}
+.arena{position:relative;height:140px;border-radius:20px;background:var(--lilac);overflow:hidden}
+.arena button{position:absolute;transition:left .25s,top .25s}
+#cookYes{left:16px;top:16px;z-index:2}#cookNo{right:16px;top:78px;z-index:1}#cookNo.hid{transition:left .9s ease-in,top .9s ease-in,transform .9s;transform:scale(.85);pointer-events:none}
+#cookMsg{font-weight:600;margin-top:10px;min-height:1.5em}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--blue)}
+.fete{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.who{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));justify-items:center}
+.who .flower{width:112px;height:112px;font:400 18px/1.05 "Lilita One",sans-serif;padding:14px}
+.who .empty{--c:#6b71c2;color:#f6f1e3;font-size:30px}
+.acts{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.act{background:var(--card);border-radius:24px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;border:2px solid var(--line);align-content:start}
+.act.on{border-color:var(--blue);box-shadow:0 6px 0 var(--blue)}
+.act input[type=checkbox]{width:30px;height:30px;min-height:0;accent-color:var(--blue);margin:2px 0 0;cursor:pointer}
+.act h3{font-size:20px}.act p{margin:4px 0;font-size:15px}
+.src{font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;background:var(--lilac);border-radius:999px;padding:2px 10px;font-size:13px;margin:2px 3px 0 0;font-weight:600}
+.n{font:400 20px "Lilita One",sans-serif;color:var(--blue);white-space:nowrap}
+.cat{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
+.cat svg{width:28px;height:28px;flex:none}
+.pod{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:20px}
+.pod div{background:#ffffff18;border-radius:24px;padding:18px}.pod b{font:400 40px/1 "Lilita One",sans-serif;color:var(--mint)}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:end}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+ul.list{list-style:none;padding:0;margin:0}ul.list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dotted var(--line);flex-wrap:wrap}
+.grow{flex:1 1 200px}.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border-radius:24px;padding:20px;border:2px solid var(--line)}
+.big{font:400 26px/1.1 "Lilita One",sans-serif;color:var(--navy)}
+.msg{background:var(--card);border-radius:20px 20px 20px 4px;padding:12px 16px;margin-bottom:10px;border:2px solid var(--line)}
+.status{text-align:center;font-size:14px;color:var(--mute);padding:8px 16px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2d6b;color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.mute{color:var(--mute)}.center{text-align:center}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font:400 14px "Lilita One",sans-serif;text-transform:uppercase;color:var(--mute);padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px dotted var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}tr.zero{opacity:.55}
+.rk{font:400 20px "Lilita One",sans-serif;color:var(--blue);width:2.5em}.vt{white-space:nowrap;width:150px}.vt b{margin-left:8px}
+.recap .bar{display:inline-block;vertical-align:middle;width:90px;height:10px;border-radius:9px;background:var(--lilac);overflow:hidden}.recap .bar i{display:block;height:100%;background:var(--mint)}
+@media(max-width:600px){.recap thead{display:none}.recap tr{display:grid;grid-template-columns:2.5em 1fr;padding:8px 0;border-bottom:1px dotted var(--line)}.recap td{border:0;padding:3px 4px}.recap td.rk{grid-row:span 4}.recap .vt{width:auto}}
+footer{background:var(--blue);color:#e4d6ec;font-size:15px;text-align:center}
+@media(max-width:600px){.me{margin-inline-start:0;width:100%}.hero{padding-top:60px}.round{width:130px;height:130px;font-size:18px}.act{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="cl" viewBox="0 0 200 100"><path d="M30 95C10 95 0 80 6 66c5-12 18-16 28-13 2-22 20-36 42-32 10-16 32-22 50-12 16 9 22 26 18 40 22-4 44 10 44 30 0 10-8 16-18 16Z"/></symbol>
+<symbol id="sp" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol>
+</defs></svg>
+
+<header class="hero" id="accueil">
+<svg class="deco cloud float" style="width:min(26vw,240px);top:8%;right:6%" viewBox="0 0 200 100"><use href="#cl"/></svg>
+<svg class="deco cloud float" style="width:min(30vw,280px);top:44%;left:-3%;animation-delay:-3s" viewBox="0 0 200 100"><use href="#cl"/></svg>
+<svg class="deco cloud float" style="width:min(22vw,200px);bottom:6%;right:-2%;animation-delay:-5s" viewBox="0 0 200 100"><use href="#cl"/></svg>
+<svg class="deco spark float" style="width:46px;top:14%;left:18%" viewBox="0 0 24 24"><use href="#sp"/></svg>
+<svg class="deco spark float" style="width:34px;top:62%;left:30%;animation-delay:-2s" viewBox="0 0 24 24"><use href="#sp"/></svg>
+<svg class="deco spark float" style="width:28px;top:30%;right:28%;animation-delay:-4s" viewBox="0 0 24 24"><use href="#sp"/></svg>
+<div class="wrap">
+<h1>2027</h1>
+<p class="sub">Le QG du réveillon à Beausemblant. Sept ami·es, une maison, à partir de 20h le 31 décembre, et tout le 1er janvier. Il ne manque plus que tes réponses.</p>
+<a class="round" href="#questionnaire">Je remplis mon dossier</a>
+<div class="count" id="count" aria-live="polite"></div>
+<a class="down" href="#intro">Descendre ↓</a>
+</div>
+</header>
+
+<nav><div class="wrap">
+<a href="#questionnaire">Questionnaire</a><a href="#activites">Activités</a><a href="#repas">Repas</a><a href="#infos">Infos</a><a href="#mur">Mur</a>
+<div class="me"><label for="meSel" style="display:inline;color:inherit">C'est moi</label><select id="meSel"></select></div>
+</div></nav>
+<div class="scal"></div>
+<div class="status" id="status">Connexion au carnet partagé…</div>
+
+<section class="band" id="intro" style="padding-top:10px"><div class="wrap">
+<div class="bubble"><svg class="deco spark" style="width:34px;left:-14px;top:-14px" viewBox="0 0 24 24"><use href="#sp"/></svg>
+On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manque : savoir qui vient quand, qui cuisine, qui ramène l'enceinte et ce qu'on a envie de faire. Remplis tout, vote, et on pourra enfin organiser ce week‑end.
+<svg class="deco spark" style="width:28px;right:-12px;bottom:-12px" viewBox="0 0 24 24"><use href="#sp"/></svg></div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div class="tick" id="tick"></div></div>
+
+<section class="band" id="questionnaire"><div class="wrap">
+<h2>Étape 1 : le grand questionnaire</h2>
+<p class="mute" style="max-width:62ch">Cinq minutes, zéro mauvaise réponse (sauf « je viens les mains vides »). Tu peux revenir le modifier quand tu veux.</p>
+<form id="pForm">
+<div class="qgrid">
+<div class="q"><h3>Comment on t'appelle ?</h3><p class="h">Celui ou celle qu'on criera à minuit.</p><input id="pName" required maxlength="30" autocomplete="given-name" placeholder="Ton prénom"></div>
+<div class="q"><h3>Toi et la cuisine</h3><p class="h">Une seule réponse possible. Enfin, en théorie.</p>
+<div class="arena" id="arena"><button type="button" class="mint" id="cookYes">Je veux participer</button><button type="button" class="ghost" id="cookNo">Je suis nul·le en cuisine</button></div>
+<div id="cookMsg" aria-live="polite"></div></div>
+<div class="q"><h3>Ta spécialité</h3><p class="h">Plusieurs choix possibles.</p><span id="skills" class="opts"></span></div>
+<div class="q"><h3>Il y a besoin de quoi ?</h3><p class="h">Voici ce qui manque à la maison. Coche ce que tu peux apporter.</p><span id="bring" class="opts"></span><input id="pBringOther" maxlength="120" placeholder="Un autre besoin ou une autre idée ? ex. ma platine vinyle, des boules de pétanque" style="margin-top:10px"></div>
+<div class="q q-wide"><h3>Ton niveau de fête</h3><p class="h" id="feteTxt">Curseur au milieu : raisonnable mais motivé·e.</p><input type="range" id="pFete" min="1" max="5" value="3" aria-describedby="feteTxt"><div class="fete"><span>Tisane à 22h</span><span>Dernier·e debout</span></div></div>
+</div>
+</form>
+</div></section>
+<section class="band" id="activites" style="padding-top:0"><div class="wrap">
+<h2>Étape 2 : coche les activités qui te tentent</h2>
+<p class="mute" style="max-width:66ch">Coche autant de cases que tu veux. Une idée qui manque ? Ajoute‑la en bas, elle entre dans le vote. Tout est validé avec le bouton « Envoyer mon dossier » à la fin. Pas encore de planning : on regarde d'abord ce qui plaît. Toutes les sorties sont à 30 minutes de route maximum depuis la maison. Ouvertures vérifiées le 23 novembre 2026, à reconfirmer avant d'y aller.</p>
+<div id="acts"></div>
+<div class="card" style="margin-top:22px"><h3 style="margin-bottom:10px">Une autre idée ? Ajoute‑la au vote</h3>
+<form class="form" id="aForm"><label>Activité<input id="aTitle" required maxlength="80"></label><label>En deux mots<input id="aDesc" maxlength="160"></label><button type="submit">Ajouter</button></form></div>
+</div></section>
+<section class="band" id="repas" style="padding-top:0"><div class="wrap">
+<h2>Étape 3 : le dîner du 31</h2>
+<p class="mute" style="max-width:66ch">Deux propositions pour le soir du réveillon. Choisis ta préférée, et note ici tes allergies : c'est le seul endroit où on te les demande.</p>
+<div class="qgrid">
+<div class="q"><h3>Raclette ou surprise ?</h3><p class="h">Une seule réponse.</p><div class="opts">
+<label class="opt"><input type="radio" name="meal31" value="Raclette"><span>Raclette</span></label>
+<label class="opt"><input type="radio" name="meal31" value="Repas surprise de Béné"><span>Repas surprise organisé par Béné</span></label></div></div>
+<div class="q"><h3>Allergies et aversions</h3><p class="h">Pour que personne ne dîne de pain sec.</p><input id="pDiet" maxlength="100" placeholder="ex. pas de fruits de mer, allergie aux noix"></div>
+</div>
+<div class="center" style="margin-top:34px"><p class="mute" id="pendTxt" style="margin:0 0 12px">Dernière étape : tout est enregistré quand tu cliques ici.</p><button type="submit" form="pForm" class="mint" style="font-size:24px;padding:18px 38px;box-shadow:0 6px 0 #3f8f63">Envoyer mon dossier</button></div>
+</div></section>
+
+<div class="scal up"></div>
+<section class="band blue" id="reponses"><div class="wrap">
+<h2>Qui a répondu</h2><p id="nbTxt" style="color:#e4d6ec">0 sur 7 pour l'instant.</p>
+<div class="who" id="who"></div>
+<div class="pod" id="stats"></div>
+<h3 style="font-size:28px;margin-top:34px">Côté cuisine</h3><div class="cards" style="margin-top:10px;color:var(--ink)">
+<div class="card"><div class="mute">En cuisine</div><div class="big" id="cookers">Personne encore</div></div>
+<div class="card"><div class="mute">Ont tenté de fuir la cuisine</div><div class="big" id="plonge">Personne encore</div></div>
+<div class="card"><div class="mute">Allergies et aversions</div><div id="diets">Aucune signalée.</div></div>
+<div class="card"><div class="mute">Dîner du 31</div><div id="mealVote">Pas encore de vote.</div></div></div>
+<h3 style="font-size:28px;margin-top:34px">Le récap des votes d'activités</h3><p style="color:#e4d6ec;margin:4px 0 12px">Toutes les activités, de la plus votée à la moins votée.</p><div class="card recap" style="color:var(--ink);padding:8px 18px"><table><thead><tr><th>#</th><th>Activité</th><th>Où</th><th>Votes</th><th>Qui a voté</th></tr></thead><tbody id="podList"></tbody></table></div>
+</div></section>
+<div class="scal"></div>
+
+
+
+<div class="ticker" aria-hidden="true"><div class="tick" id="tick2"></div></div>
+
+<section class="band" id="infos"><div class="wrap">
+<h2>Infos pratiques</h2>
+<div class="cards" style="margin-top:16px">
+<div class="card"><div class="mute">Adresse</div><div class="big">Rue du Monument<br>26240 Beausemblant</div><p><a href="https://www.openstreetmap.org/search?query=Rue%20du%20Monument%2C%2026240%20Beausemblant" target="_blank" rel="noopener">Voir sur la carte</a></p></div>
+<div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. vers 20h → vendredi 1er janv.</div></div>
+<div class="card"><div class="mute">Les besoins, et qui s'en charge</div><div id="bringSum">Rien de coché pour l'instant.</div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>La maison</h3><p class="mute">Chambres, couchages, Wi‑Fi, clés, parking : à compléter par qui sait.</p><textarea id="maison" maxlength="3000"></textarea><div style="margin-top:10px"><button id="maisonSave">Enregistrer</button> <span class="src" id="maisonMeta"></span></div></div>
+</div></section>
+
+
+<section class="band" id="mur"><div class="wrap">
+<h2>Le mur</h2>
+<form id="mForm" class="form" style="margin:14px 0 18px"><label style="grid-column:1/-1">Ton message<textarea id="mText" required maxlength="600"></textarea></label><button type="submit">Publier</button></form>
+<div id="msgs"></div>
+</div></section>
+
+<footer class="band">Carnet partagé du nouvel an 2027 · tout ce qui est écrit ici est visible par les personnes qui ont le lien.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>(String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))||'x';
+const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3400)};
+const S={people:[],votes:[],acts:[],meals:[],msgs:[],exp:[],maison:null};
+let db=null,me=lsGet('nye-me'),cook='';
+
+const SKILLS=['Apéro qui claque','Plat principal','Desserts','Brunch','Cocktails','Je sais acheter du pain'];
+const BRING=['Enceinte','Jeux de société','Guirlandes et déco','Appareil à raclette','Déguisements','Appareil photo','Vin du coin','Matelas gonflable'];
+const FETE=['Tisane et plaid dès 22h.','Je tiens jusqu\'à minuit et demi, promis.','Curseur au milieu : raisonnable mais motivé·e.','Je danse, je chante, je range un peu.','Dernier·e debout, premier·e au brunch.'];
+const ACTS=[
+{cat:'Sortir dans le coin',items:[
+{id:'lumieres',r:'25 min',t:'Safari de Peaugres et Lumières Sauvages',d:'Wow Safari Peaugres (Ardèche) : sculptures lumineuses à la nuit tombée. Du 21 déc. 2026 au 3 janv. 2027, le parc est annoncé ouvert tous les jours de 11h à 20h, festival compris. Entrée impossible après 16h.',s:'Ardèche Grand Air',u:'https://www.ardechegrandair.com/activites/206103_safari-de-peaugres/'},
+{id:'diane',r:'Saint‑Vallier, à côté',t:'Jeu de piste à Saint‑Vallier',d:'« Les bijoux de Diane de Poitiers », gratuit sur l\'application Baludik, départ du Champ de Mars.',s:'Baludik',u:'https://baludik.fr/parcours/5122-the-jewels-of-diane-de-poitiers/'},
+{id:'viarhona',r:'Saint‑Vallier, à côté',t:'Balade ou vélo sur la ViaRhôna',d:'Voie verte le long du Rhône entre Sablons, Saint‑Vallier et Sarras. Idéal pour la promenade digestive.',s:'France Vélo Tourisme',u:'https://www.francevelotourisme.com/itineraire/viarhona-eurovelo-17/sablons-tournon-sur-rhone'},
+{id:'rando',r:'Départ à Saint‑Vallier',t:'Rando du plateau de Blacheronde',d:'Boucle depuis Saint‑Vallier qui monte au plateau et passe par la Combe de Laye et le village de Beausemblant.',s:'Visorando',u:'https://www.visorando.com/randonnee-de-saint-vallier-a-beausemblant-par-le-p/'}]},
+{cat:'À la maison',items:[
+{id:'phosphore',t:'Apéro Escape Game par Phosphore',d:'Un escape game à l\'heure de l\'apéro, conçu par Phosphore, à jouer sur place.'},
+{id:'capsule',t:'Capsule temporelle 2027',d:'Une lettre à soi‑même et trois pronostics chacun·e. On scelle la boîte, on la rouvre au nouvel an 2028.'},
+{id:'blind',t:'Blind test « l\'année de tes 15 ans »',d:'Chacun·e prépare cinq extraits : on devine la chanson et à qui elle appartient.'},
+{id:'murder',t:'Murder party du réveillon',d:'Un rôle secret par personne, un crime avant minuit, un·e coupable avant le dessert.'},
+{id:'awards',t:'Les Awards 2026',d:'Trophées ridicules votés à bulletin secret : la pire chute, la meilleure excuse, le message vocal le plus long.'},
+{id:'jeux',t:'Tournoi de jeux de société',d:'Poules, finale et trophée fait main.'},
+{id:'karaoke',t:'Karaoké sans pitié',d:'Duos tirés au sort, chorégraphie obligatoire.'},
+{id:'degust',t:'Dégustation à l\'aveugle',d:'Chacun·e ramène une bouteille de son choix, pas forcément du vin, étiquette cachée. On devine ce que c\'est et qui l\'a apportée.'},
+{id:'cocktail',t:'Atelier cocktails',d:'Un bar, une carte inventée, un·e barman ou barmaid par heure.'},
+{id:'sunrise',t:'Premier lever de soleil 2027',d:'Pour les plus courageux·ses : réveil, thermos et lever du jour du 1er janvier depuis les hauteurs.'}]}];
+const ALLACTS=()=>[...ACTS.flatMap(c=>c.items),...S.acts.map(a=>({id:'u-'+a.id,t:a.title,d:a.desc,by:a.by}))];
+
+/* habillage */
+const tk='On s\'organise enfin ★ 31 déc. 20h → 1er janv. ★ Beausemblant ★ Champagne et plaids ★ ';$('tick').textContent=tk.repeat(6);$('tick2').textContent='3, 2, 1… bonne année les ami·es ★ Champagne au frais ★ Paillettes en option ★ '.repeat(6);
+const target=Date.UTC(2026,11,31,23,0,0);
+const tick=()=>{const d=Math.max(0,target-Date.now()),j=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60;
+$('count').innerHTML=d?[[j,'jours'],[h,'heures'],[m,'minutes']].map(([v,l],i)=>`<div class="flower" style="--c:${['#e4d6ec','#79d99c','#f6f1e3'][i]}"><div><b>${v}</b><span>${l}</span></div></div>`).join(''):'<div class="flower" style="--c:#79d99c;width:180px;height:180px"><b>Bonne année</b></div>'};
+tick();setInterval(tick,30000);
+const chips=(id,arr,name)=>$(id).innerHTML=arr.map(x=>`<label class="opt"><input type="checkbox" name="${name}" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('');
+chips('skills',SKILLS,'skills');chips('bring',BRING,'bring');
+const warns=()=>document.querySelectorAll('.warnmsg').forEach(m=>{const c=m.parentElement.querySelector('input:checked');m.textContent=c&&c.classList.contains('warn')?c.dataset.msg:''});
+document.querySelectorAll('[name=arr],[name=dep]').forEach(i=>i.addEventListener('change',warns));
+$('pFete').addEventListener('input',e=>$('feteTxt').textContent=FETE[e.target.value-1]);
+
+/* le bouton qui fuit */
+let flee=0,fled=false;const no=$('cookNo'),yes=$('cookYes'),arena=$('arena');
+const LINES=['Raté.','Toujours raté.','Il ne se laisse pas faire.','Tu insistes ?','Dernière chance de changer d\'avis…'];
+const run=e=>{if(flee>=5)return;if(e)e.preventDefault();flee++;const W=arena.clientWidth-no.offsetWidth-10,H=arena.clientHeight-no.offsetHeight-10;
+no.style.right='auto';no.style.left=Math.max(6,Math.random()*W)+'px';no.style.top=Math.max(6,Math.random()*H)+'px';$('cookMsg').textContent=LINES[flee-1];
+if(flee>=5){no.textContent='Bon, d\'accord…';setTimeout(hide,700)}};
+const hide=()=>{fled=true;no.classList.add('hid');no.style.right='auto';no.style.left=yes.offsetLeft+'px';no.style.top=yes.offsetTop+'px';no.setAttribute('aria-hidden','true');no.tabIndex=-1;
+$('cookMsg').textContent='Il s\'est planqué derrière. Il ne reste qu\'une option…'};
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')run()});
+no.addEventListener('touchstart',run,{passive:false});
+no.addEventListener('click',e=>{if(flee<5){run(e);return}hide()});
+yes.addEventListener('click',()=>setCook('oui'));
+function setCook(v){cook=v;yes.textContent='Je participe ✓';
+$('cookMsg').textContent=fled?'Bienvenue en cuisine ! Ta tentative d\'évasion a été notée.':'Parfait, on te garde une place derrière les fourneaux.'}
+
+/* écriture */
+async function w(fn,ok){if(!db){toast('Le carnet partagé n\'est pas joignable pour le moment.');return false}
+try{await fn();if(ok)toast(ok);return true}catch(e){toast('Oups : '+(e&&e.message||'erreur')+'. Réessaie.');return false}}
+const need=()=>{if(!me){toast('Remplis d\'abord le questionnaire, ou choisis ton prénom en haut.');location.hash='questionnaire';return false}return true};
+const names=()=>S.people.map(p=>p.name).sort((a,b)=>a.localeCompare(b,'fr'));
+const myVotes=()=>S.votes.find(v=>v.id===slug(me))||{acts:{},meals:{}};
+const voters=(kind,id)=>S.votes.filter(v=>(v[kind]||{})[id]).map(v=>v.name);
+
+/* rendus */
+function rMe(){const n=names();if(me&&!n.includes(me))n.unshift(me);
+$('meSel').innerHTML='<option value="">Choisir…</option>'+n.map(x=>`<option${x===me?' selected':''}>${esc(x)}</option>`).join('');
+const p=S.people.find(p=>p.name===me);if(!p||$('pForm').contains(document.activeElement))return;
+$('pName').value=p.name;const set=(n,v)=>{const l=[...document.querySelectorAll(`[name=${n}]`)];if(!Array.isArray(v)&&!l.some(i=>i.value===v))return;l.forEach(i=>i.checked=Array.isArray(v)?v.includes(i.value):i.value===v)};
+set('skills',p.skills||[]);set('meal31',p.meal31);set('bring',p.bring||[]);
+$('pBringOther').value=p.bringOther||'';$('pDiet').value=p.diet||'';$('pFete').value=p.fete||3;$('feteTxt').textContent=FETE[(p.fete||3)-1];
+if(p.fled&&!fled){flee=5;no.textContent='Bon, d\'accord…';hide()}if(p.cook)setCook('oui')}
+function rWho(){const n=S.people.length;$('nbTxt').textContent=`${n} sur 7 ${n>1?'ont':'a'} répondu${n>=7?'. Tout le monde est là !':'.'}`;
+const cs=['#e4d6ec','#79d99c','#f6f1e3'];
+$('who').innerHTML=S.people.map((p,i)=>`<div class="flower" style="--c:${cs[i%3]}">${esc(p.name)}</div>`).join('')+Array.from({length:Math.max(0,7-n)},()=>'<div class="flower empty">?</div>').join('');
+const fete=n?(S.people.reduce((s,p)=>s+(+p.fete||3),0)/n):0;
+$('stats').innerHTML=n?`<div><b>${fete.toFixed(1)}</b><br>niveau de fête moyen sur 5</div><div><b>${S.people.filter(p=>p.cook).length}</b><br>en cuisine</div>`:''}
+let pend={acts:{},meals:{}};
+const pendInfo=()=>{const n=Object.keys(pend.acts).length+Object.keys(pend.meals).length;$('pendTxt').textContent=n?`${n} choix en attente : clique ici pour tout valider.`:'Dernière étape : tout est enregistré quand tu cliques ici.'};
+function card(a,kind){const v=voters(kind,a.id),mine=a.id in pend[kind]?pend[kind][a.id]:!!(myVotes()[kind]||{})[a.id];
+return `<label class="act ${mine?'on':''}"><input type="checkbox" data-k="${kind}" data-id="${esc(a.id)}" ${mine?'checked':''}><div>
+<div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(a.t)}</h3><span class="n">${v.length}</span></div>${a.r?`<span class="chip" style="background:var(--mint);color:#2b2d6b">${esc(a.r)}${/min/.test(a.r)?' en voiture':''}</span>`:''}${a.d?`<p>${esc(a.d)}</p>`:''}
+${a.u?`<p class="src"><a href="${esc(a.u)}" target="_blank" rel="noopener">Source : ${esc(a.s)}</a></p>`:''}${a.by?`<p class="src">Proposé par ${esc(a.by)}</p>`:''}
+<div>${v.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div></label>`}
+const star='<svg viewBox="0 0 24 24" class="spark"><use href="#sp"/></svg>';
+function rActs(){const user=S.acts.map(a=>({id:'u-'+a.id,t:a.title,d:a.desc,by:a.by}));
+$('acts').innerHTML=ACTS.map(c=>`<div class="cat">${star}<h3 style="font-size:28px">${c.cat}</h3></div><div class="acts">${c.items.map(a=>card(a,'acts')).join('')}</div>`).join('')+
+`<div class="cat">${star}<h3 style="font-size:28px">Vos propositions</h3></div><div class="acts">${user.length?user.map(a=>card(a,'acts')).join(''):'<p class="mute">Aucune pour l\'instant. Le questionnaire et le formulaire ci‑dessous les ajoutent ici.</p>'}</div>`;
+const rows=[...ACTS.flatMap(c=>c.items.map(a=>({...a,cat:c.cat}))),...S.acts.map(a=>({id:'u-'+a.id,t:a.title,cat:'Vos propositions'}))].map(a=>({...a,v:voters('acts',a.id)})).sort((x,y)=>y.v.length-x.v.length||x.t.localeCompare(y.t,'fr'));const mx=Math.max(1,S.people.length,...rows.map(r=>r.v.length));
+$('podList').innerHTML=rows.map((a,i)=>`<tr class="${a.v.length?'':'zero'}"><td class="rk">${a.v.length?1+rows.filter(r=>r.v.length>a.v.length).length:'·'}</td><td><b>${esc(a.t)}</b></td><td class="src">${esc(a.cat==='Sortir dans le coin'?(a.r||'Dans le coin'):a.cat==='À la maison'?'À la maison':'Proposition')}</td><td class="vt"><span class="bar"><i style="width:${a.v.length/mx*100}%"></i></span><b>${a.v.length}</b></td><td>${a.v.length?a.v.map(x=>`<span class="chip">${esc(x)}</span>`).join(''):'<span class="src">Personne pour l\'instant</span>'}</td></tr>`).join('')}
+function rMeals(){const c=S.people.filter(p=>p.cook).map(p=>p.name),pl=S.people.filter(p=>p.fled).map(p=>p.name);
+$('cookers').textContent=c.length?c.join(', '):'Personne encore';$('plonge').textContent=pl.length?pl.join(', '):'Personne encore';
+const d=S.people.filter(p=>p.diet);$('diets').innerHTML=d.length?d.map(p=>`<b>${esc(p.name)}</b> : ${esc(p.diet)}`).join('<br>'):'Aucune signalée.';
+const mv=['Raclette','Repas surprise de Béné'].map(o=>{const w=S.people.filter(p=>p.meal31===o).map(p=>p.name);return `<b>${o==='Raclette'?'Raclette':'Repas surprise de Béné'}</b> : ${w.length}${w.length?' ('+esc(w.join(', '))+')':''}`});$('mealVote').innerHTML=S.people.some(p=>p.meal31)?mv.join('<br>'):'Pas encore de vote.';}
+function rInfos(){const b={};S.people.forEach(p=>[...(p.bring||[]),...(p.bringOther?[p.bringOther]:[])].forEach(x=>(b[x]=b[x]||[]).push(p.name)));
+$('bringSum').innerHTML=Object.keys(b).length?Object.entries(b).map(([k,v])=>`<b>${esc(k)}</b> : ${esc(v.join(', '))}`).join('<br>'):'Rien de coché pour l\'instant.';
+const m=S.maison;if(document.activeElement!==$('maison'))$('maison').value=m&&m.text||'';$('maisonMeta').textContent=m&&m.by?'Dernière modif. : '+m.by:''}
+function rMsgs(){$('msgs').innerHTML=S.msgs.length?S.msgs.map(m=>`<div class="msg"><b>${esc(m.who)}</b> <span class="src">${m.at?new Date(m.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''}</span><div style="white-space:pre-wrap">${esc(m.text)}</div></div>`).join(''):'<p class="mute">Le mur est vide. Premier message ?</p>'}
+const all=()=>{rMe();rWho();rActs();rMeals();rInfos();rMsgs()};all();
+
+/* événements */
+$('meSel').addEventListener('change',e=>{me=e.target.value;lsSet('nye-me',me);all()});
+$('pForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('pName').value.trim();if(!name)return;
+if(!cook){toast('Il manque ta réponse sur la cuisine (le bouton qui bouge compte aussi).');$('arena').scrollIntoView({block:'center'});return}
+const val=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||'',vals=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(i=>i.value);
+const p={name,arr:val('arr'),dep:val('dep'),cook,fled,skills:vals('skills'),diet:$('pDiet').value.trim(),fete:+$('pFete').value,bring:vals('bring'),meal31:val('meal31'),bringOther:$('pBringOther').value.trim(),at:Date.now()};
+const ok=await w(()=>db.doc('people/'+slug(name)).set(p),'Dossier et votes reçus, merci '+name+' !');if(!ok)return;
+me=name;lsSet('nye-me',me);
+const mv=myVotes();await w(()=>db.doc('votes/'+slug(name)).set({name,acts:{...(mv.acts||{}),...pend.acts},meals:{...(mv.meals||{}),...pend.meals}}));pend={acts:{},meals:{}};
+all();location.hash='reponses'});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.k){pend[t.dataset.k][t.dataset.id]=t.checked;t.closest('.act').classList.toggle('on',t.checked);pendInfo()}});
+$('aForm').addEventListener('submit',e=>{e.preventDefault();const title=$('aTitle').value.trim();if(!title)return;const by=me||$('pName').value.trim()||'?';
+w(async()=>{const r=await db.collection('acts').add({title,desc:$('aDesc').value.trim(),by,at:Date.now()});pend.acts['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('aTitle').value='';$('aDesc').value=''})});
+$('maisonSave').addEventListener('click',()=>w(()=>db.doc('info/maison').set({text:$('maison').value,by:me||'?'}),'Note enregistrée'));
+$('mForm').addEventListener('submit',e=>{e.preventDefault();if(!need())return;const text=$('mText').value.trim();if(!text)return;w(()=>db.collection('msgs').add({who:me,text,at:Date.now()})).then(()=>$('mText').value='')});
+
+/* connexion : base Supabase (aucun compte requis pour les invité·es) */
+const SB_URL='https://uyeaylcjifntvgjkuqjk.supabase.co',SB_KEY='sb_publishable_VsyLd3cLhYGZlE6DCGiZ5A_YcSBHGz8';
+const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let last='',failN=0;
+async function poll(){try{const r=await fetch(SB_URL+'/rest/v1/docs?select=path,coll,data',{headers:H});if(!r.ok)throw new Error(r.status);
+const rows=await r.json(),sig=JSON.stringify(rows);failN=0;$('status').textContent='Carnet partagé à jour.';if(sig===last)return;last=sig;
+const by=c=>rows.filter(x=>x.coll===c).map(x=>({id:x.path.split('/')[1],...x.data})).sort((a,b)=>(a.at||0)-(b.at||0));
+S.people=by('people');S.votes=by('votes');S.acts=by('acts');S.meals=by('meals');S.msgs=by('msgs').reverse();
+const m=rows.find(x=>x.path==='info/maison');S.maison=m?m.data:null;all()}
+catch(e){if(++failN>=2)$('status').textContent='Le carnet partagé ne répond pas. Réessaie dans un moment.'}}
+const send=async(method,q,body)=>{const r=await fetch(SB_URL+'/rest/v1/docs'+q,{method,headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:body&&JSON.stringify(body)});if(!r.ok)throw new Error('écriture refusée ('+r.status+')');setTimeout(poll,150)};
+db={doc:path=>({set:data=>send('POST','',{path,coll:path.split('/')[0],data}),delete:()=>send('DELETE','?path=eq.'+encodeURIComponent(path))}),
+collection:c=>({add:async data=>{const id=rid();await send('POST','',{path:c+'/'+id,coll:c,data});return{id}}})};
+if(SB_URL.startsWith('__'))$('status').textContent='Base de données pas encore branchée.';else{poll();setInterval(poll,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}
+}
+</script>
+</body>
+</html>
