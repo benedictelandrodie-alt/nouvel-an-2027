@@ -31,6 +31,10 @@ a{color:inherit}
 .hero .sub{text-align:center;font-size:clamp(18px,2.2vw,22px);max-width:36ch;margin:18px auto 0;position:relative;z-index:2}
 .deco{position:absolute;pointer-events:none}
 @media(min-width:1100px){.q-wide{grid-column:span 2}}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lrow:last-child{border-bottom:0}.lrow .who2{font-size:14px;opacity:.8}.lrow.taken b{text-decoration:line-through;text-decoration-color:var(--mint);text-decoration-thickness:3px}
+.lrow button{padding:8px 14px;font-size:14px;white-space:nowrap}.lrow button.mine{background:var(--mint);color:var(--ink)}
+.lgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:16px}
 .cloud{fill:#e4d6ec}.spark{fill:var(--mint)}
 .float{animation:fl 7s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.float,.tick{animation:none!important}}
@@ -131,7 +135,7 @@ footer{background:var(--blue);color:#e4d6ec;font-size:15px;text-align:center}
 </header>
 
 <nav><div class="wrap">
-<a href="#questionnaire">Questionnaire</a><a href="#activites">Activités</a><a href="#repas">Repas</a><a href="#infos">Infos</a><a href="#mur">Mur</a>
+<a href="#questionnaire">Questionnaire</a><a href="#activites">Activités</a><a href="#repas">Repas</a><a href="#liste">Liste</a><a href="#infos">Infos</a><a href="#mur">Mur</a>
 <div class="me"><label for="meSel" style="display:inline;color:inherit">C'est moi</label><select id="meSel"></select></div>
 </div></nav>
 <div class="scal"></div>
@@ -155,7 +159,9 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <div class="arena" id="arena"><button type="button" class="mint" id="cookYes">Je veux participer</button><button type="button" class="ghost" id="cookNo">Je suis nul·le en cuisine</button></div>
 <div id="cookMsg" aria-live="polite"></div></div>
 <div class="q"><h3>Ta spécialité</h3><p class="h">Plusieurs choix possibles.</p><span id="skills" class="opts"></span></div>
-<div class="q"><h3>Il y a besoin de quoi ?</h3><p class="h">Voici ce qui manque à la maison. Coche ce que tu peux apporter.</p><span id="bring" class="opts"></span><input id="pBringOther" maxlength="120" placeholder="Un autre besoin ou une autre idée ? ex. ma platine vinyle, des boules de pétanque" style="margin-top:10px"></div>
+<div class="q"><h3>Les courses, on fait comment ?</h3><p class="h">Une seule réponse. La liste commune est plus bas, étape 4.</p><div class="opts">
+<label class="opt"><input type="radio" name="courses" value="chacun"><span>Chacun·e ramène quelque chose de la liste</span></label>
+<label class="opt"><input type="radio" name="courses" value="bene"><span>Béné fait les courses et on partage la note</span></label></div></div>
 <div class="q q-wide"><h3>Ton niveau de fête</h3><p class="h" id="feteTxt">Curseur au milieu : raisonnable mais motivé·e.</p><input type="range" id="pFete" min="1" max="5" value="3" aria-describedby="feteTxt"><div class="fete"><span>Tisane à 22h</span><span>Dernier·e debout</span></div></div>
 </div>
 </form>
@@ -181,8 +187,18 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <p class="mute" style="max-width:66ch">Brunch, entrées, plats et desserts pour les deux jours qui suivent le réveillon. Coche ce qui te fait envie, et ajoute ton idée si elle manque. On fera la liste de courses à partir des plus cochées.</p>
 <div id="meals"></div>
 <div class="card" style="margin-top:18px"><form class="form" id="mealForm"><label>Ton idée de plat<input id="mealTitle" required maxlength="100" placeholder="ex. le tiramisu de ma tante"></label><label>C'est pour<select id="mealCat"><option>Brunch</option><option>Entrées</option><option selected>Plats</option><option>Desserts</option></select></label><button type="submit">Ajouter</button></form></div>
+</div></section>
+<section class="band" id="liste" style="padding-top:0"><div class="wrap">
+<h2>Étape 4 : qui amène quoi ?</h2>
+<p class="mute" style="max-width:66ch">La liste commune pour ne rien oublier. Clique sur « Je m'en charge » pour prendre un article : c'est enregistré tout de suite, pas besoin du bouton « Envoyer mon dossier ». Choisis d'abord ton prénom en haut de page.</p>
+<div class="card" style="margin:18px 0 8px"><h3 style="margin:0 0 4px">Besoin de quoi pour la maison ?</h3><p class="mute" style="margin:0 0 12px">À remplir par le ou la propriétaire des lieux : ce qui manque sur place, pour qu'on n'oublie rien.</p>
+<div id="listeMaison"></div>
+<form class="form" id="maisonForm" style="margin-top:12px"><label>Ce qu'il faut apporter<input id="maisonItem" required maxlength="100" placeholder="ex. draps pour 2 lits doubles, rallonge électrique"></label><button type="submit">Ajouter</button></form></div>
+<div id="listeAll"></div>
+<div class="card" style="margin-top:18px"><form class="form" id="listeForm"><label>Un truc à ajouter à la liste<input id="listeItem" required maxlength="100" placeholder="ex. une rallonge, du fromage de chèvre"></label><label>Rayon<select id="listeCat"></select></label><button type="submit">Ajouter</button></form></div>
 <div class="center" style="margin-top:34px"><p class="mute" id="pendTxt" style="margin:0 0 12px">Dernière étape : tout est enregistré quand tu cliques ici.</p><button type="submit" form="pForm" class="mint" style="font-size:24px;padding:18px 38px;box-shadow:0 6px 0 #3f8f63">Envoyer mon dossier</button></div>
 </div></section>
+
 
 <div class="scal up"></div>
 <section class="band blue" id="reponses"><div class="wrap">
@@ -208,7 +224,8 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <div class="cards" style="margin-top:16px">
 <div class="card"><div class="mute">Adresse</div><div class="big">Rue du Monument<br>26240 Beausemblant</div><p><a href="https://www.openstreetmap.org/search?query=Rue%20du%20Monument%2C%2026240%20Beausemblant" target="_blank" rel="noopener">Voir sur la carte</a></p></div>
 <div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. vers 20h → samedi 2 janv.</div></div>
-<div class="card"><div class="mute">Les besoins, et qui s'en charge</div><div id="bringSum">Rien de coché pour l'instant.</div></div>
+<div class="card"><div class="mute">Liste commune</div><div id="bringSum">Rien de pris pour l'instant.</div></div>
+<div class="card"><div class="mute">Les courses</div><div id="coursesSum">Pas encore de vote.</div></div>
 </div>
 <div class="card" style="margin-top:16px"><h3>La maison</h3><p class="mute">Chambres, couchages, Wi‑Fi, clés, parking : à compléter par qui sait.</p><textarea id="maison" maxlength="3000"></textarea><div style="margin-top:10px"><button id="maisonSave">Enregistrer</button> <span class="src" id="maisonMeta"></span></div></div>
 </div></section>
@@ -232,7 +249,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3400)};
-const S={people:[],votes:[],acts:[],meals:[],msgs:[],exp:[],maison:null};
+const S={people:[],votes:[],acts:[],meals:[],msgs:[],exp:[],liste:[],claims:[],maison:null};
 let db=null,me=lsGet('nye-me'),cook='';
 
 const MEALS=[
@@ -241,7 +258,14 @@ const MEALS=[
 {cat:'Plats',items:[{id:'m-ravioles',t:'Ravioles du Dauphiné gratinées',d:'Une spécialité de la Drôme.'},{id:'m-gratin',t:'Gratin dauphinois'},{id:'m-lasagnes',t:'Lasagnes géantes'},{id:'m-chili',t:'Chili con ou sin carne'},{id:'m-potaufeu',t:'Pot‑au‑feu'},{id:'m-tartiflette',t:'Tartiflette'}]},
 {cat:'Desserts',items:[{id:'m-pogne',t:'Pogne de Romans',d:'La brioche à la fleur d\'oranger de la Drôme.'},{id:'m-tatin',t:'Tarte tatin'},{id:'m-mousse',t:'Mousse au chocolat géante'},{id:'m-oranges',t:'Salade d\'oranges à la cannelle'},{id:'m-galette',t:'Galette des rois, un peu en avance'}]}];
 const SKILLS=['Apéro qui claque','Plat principal','Desserts','Brunch','Cocktails','Je sais acheter du pain'];
-const BRING=['Enceinte','Jeux de société','Guirlandes et déco','Appareil à raclette','Déguisements','Appareil photo','Vin du coin','Matelas gonflable'];
+const LISTE=[
+{cat:'Petit déj',items:['Café','Thé et infusions','Lait','Pain','Beurre','Confiture et pâte à tartiner','Jus de fruits']},
+{cat:'Maison et hygiène',items:['Papier toilette','Essuie‑tout','Sacs poubelle','Liquide vaisselle et éponges','Sel, poivre, huile']},
+{cat:'Jeux et ambiance',items:['Jeux de société','Enceinte','Guirlandes et déco','Déguisements','Appareil photo']},
+{cat:'Raclette du 31',items:['Appareils à raclette','Fromage à raclette','Charcuterie','Pommes de terre','Cornichons et petits oignons']},
+{cat:'Apéro et boissons',items:['Champagne pour minuit','Eaux pétillantes et softs','Glaçons','Chips et biscuits apéro']},
+{cat:'Couchage',items:['Matelas gonflable','Draps et serviettes']}];
+const lid=t=>'l-'+slug(t);
 const FETE=['Tisane et plaid dès 22h.','Je tiens jusqu\'à minuit et demi, promis.','Curseur au milieu : raisonnable mais motivé·e.','Je danse, je chante, je range un peu.','Dernier·e debout, premier·e au brunch.'];
 const ACTS=[
 {cat:'Sortir dans le coin',items:[
@@ -273,7 +297,7 @@ const tick=()=>{const d=Math.max(0,target-Date.now()),j=Math.floor(d/864e5),h=Ma
 $('count').innerHTML=d?[[j,'jours'],[h,'heures'],[m,'minutes']].map(([v,l],i)=>`<div class="flower" style="--c:${['#e4d6ec','#79d99c','#f6f1e3'][i]}"><div><b>${v}</b><span>${l}</span></div></div>`).join(''):'<div class="flower" style="--c:#79d99c;width:180px;height:180px"><b>Bonne année</b></div>'};
 tick();setInterval(tick,30000);
 const chips=(id,arr,name)=>$(id).innerHTML=arr.map(x=>`<label class="opt"><input type="checkbox" name="${name}" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('');
-chips('skills',SKILLS,'skills');chips('bring',BRING,'bring');
+chips('skills',SKILLS,'skills');$('listeCat').innerHTML=LISTE.map(c=>`<option>${c.cat}</option>`).join('');
 const warns=()=>document.querySelectorAll('.warnmsg').forEach(m=>{const c=m.parentElement.querySelector('input:checked');m.textContent=c&&c.classList.contains('warn')?c.dataset.msg:''});
 document.querySelectorAll('[name=arr],[name=dep]').forEach(i=>i.addEventListener('change',warns));
 $('pFete').addEventListener('input',e=>$('feteTxt').textContent=FETE[e.target.value-1]);
@@ -306,8 +330,8 @@ function rMe(){const n=names();if(me&&!n.includes(me))n.unshift(me);
 $('meSel').innerHTML='<option value="">Choisir…</option>'+n.map(x=>`<option${x===me?' selected':''}>${esc(x)}</option>`).join('');
 const p=S.people.find(p=>p.name===me);if(!p||$('pForm').contains(document.activeElement))return;
 $('pName').value=p.name;const set=(n,v)=>{const l=[...document.querySelectorAll(`[name=${n}]`)];if(!Array.isArray(v)&&!l.some(i=>i.value===v))return;l.forEach(i=>i.checked=Array.isArray(v)?v.includes(i.value):i.value===v)};
-set('skills',p.skills||[]);set('meal31',p.meal31);set('bring',p.bring||[]);
-$('pBringOther').value=p.bringOther||'';$('pDiet').value=p.diet||'';$('pFete').value=p.fete||3;$('feteTxt').textContent=FETE[(p.fete||3)-1];
+set('skills',p.skills||[]);set('meal31',p.meal31);set('courses',p.courses);
+$('pDiet').value=p.diet||'';$('pFete').value=p.fete||3;$('feteTxt').textContent=FETE[(p.fete||3)-1];
 if(p.fled&&!fled){flee=5;no.textContent='Bon, d\'accord…';hide()}if(p.cook)setCook('oui')}
 function rWho(){const n=S.people.length;$('nbTxt').textContent=`${n} sur 7 ${n>1?'ont':'a'} répondu${n>=7?'. Tout le monde est là !':'.'}`;
 const cs=['#e4d6ec','#79d99c','#f6f1e3'];
@@ -335,18 +359,26 @@ const c=S.people.filter(p=>p.cook).map(p=>p.name),pl=S.people.filter(p=>p.fled).
 $('cookers').textContent=c.length?c.join(', '):'Personne encore';$('plonge').textContent=pl.length?pl.join(', '):'Personne encore';
 const d=S.people.filter(p=>p.diet);$('diets').innerHTML=d.length?d.map(p=>`<b>${esc(p.name)}</b> : ${esc(p.diet)}`).join('<br>'):'Aucune signalée.';
 const mv=['Raclette','Repas surprise de Béné'].map(o=>{const w=S.people.filter(p=>p.meal31===o).map(p=>p.name);return `<b>${o==='Raclette'?'Raclette':'Repas surprise de Béné'}</b> : ${w.length}${w.length?' ('+esc(w.join(', '))+')':''}`});$('mealVote').innerHTML=S.people.some(p=>p.meal31)?mv.join('<br>'):'Pas encore de vote.';}
-function rInfos(){const b={};S.people.forEach(p=>[...(p.bring||[]),...(p.bringOther?[p.bringOther]:[])].forEach(x=>(b[x]=b[x]||[]).push(p.name)));
-$('bringSum').innerHTML=Object.keys(b).length?Object.entries(b).map(([k,v])=>`<b>${esc(k)}</b> : ${esc(v.join(', '))}`).join('<br>'):'Rien de coché pour l\'instant.';
-const m=S.maison;if(document.activeElement!==$('maison'))$('maison').value=m&&m.text||'';$('maisonMeta').textContent=m&&m.by?'Dernière modif. : '+m.by:''}
+function rListe(){const cl=id=>(S.claims.find(c=>c.id===id)||{}).by||'';
+const row=(id,t,extra)=>{const by=cl(id),mine=by&&by===me;return `<div class="lrow ${by?'taken':''}"><div><b>${esc(t)}</b>${extra?`<div class="who2">${esc(extra)}</div>`:''}<div class="who2">${by?'Pris par '+esc(by):'Personne pour l\'instant'}</div></div>${by&&!mine?'':`<button type="button" class="${mine?'mine':''}" data-claim="${esc(id)}">${mine?'C\'est moi ✓':'Je m\'en charge'}</button>`}</div>`};
+const um=S.liste.filter(x=>!x.maison),mm=S.liste.filter(x=>x.maison);
+$('listeMaison').innerHTML=mm.length?mm.map(x=>row('u-'+x.id,x.title,'Demandé par '+(x.by||'la maison'))).join(''):'<p class="mute" style="margin:0">Rien pour l\'instant.</p>';
+$('listeAll').innerHTML='<div class="lgrid">'+LISTE.map(c=>`<div class="card"><h3 style="margin:0 0 6px">${c.cat}</h3>${[...c.items.map(t=>row(lid(t),t)),...um.filter(x=>x.cat===c.cat).map(x=>row('u-'+x.id,x.title,'Ajouté par '+x.by))].join('')}</div>`).join('')+'</div>';
+const all2=[...LISTE.flatMap(c=>c.items.map(lid)),...S.liste.map(x=>'u-'+x.id)],tk=all2.filter(id=>cl(id)).length;
+const per={};all2.forEach(id=>{const b=cl(id);if(b)(per[b]=per[b]||[]).push(id)});
+$('bringSum').innerHTML=`<b>${tk}</b> sur ${all2.length} articles pris.`+(Object.keys(per).length?'<br>'+Object.entries(per).map(([k,v])=>`${esc(k)} : ${v.length}`).join(' · '):'');
+const c1=S.people.filter(p=>p.courses==='chacun').map(p=>p.name),c2=S.people.filter(p=>p.courses==='bene').map(p=>p.name);
+$('coursesSum').innerHTML=c1.length||c2.length?`<b>Chacun·e ramène un truc</b> : ${c1.length}${c1.length?' ('+esc(c1.join(', '))+')':''}<br><b>Béné fait les courses, on partage</b> : ${c2.length}${c2.length?' ('+esc(c2.join(', '))+')':''}`:'Pas encore de vote.'}
+function rInfos(){const m=S.maison;if(document.activeElement!==$('maison'))$('maison').value=m&&m.text||'';$('maisonMeta').textContent=m&&m.by?'Dernière modif. : '+m.by:''}
 function rMsgs(){$('msgs').innerHTML=S.msgs.length?S.msgs.map(m=>`<div class="msg"><b>${esc(m.who)}</b> <span class="src">${m.at?new Date(m.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''}</span><div style="white-space:pre-wrap">${esc(m.text)}</div></div>`).join(''):'<p class="mute">Le mur est vide. Premier message ?</p>'}
-const all=()=>{rMe();rWho();rActs();rMeals();rInfos();rMsgs()};all();
+const all=()=>{rMe();rWho();rActs();rMeals();rListe();rInfos();rMsgs()};all();
 
 /* événements */
 $('meSel').addEventListener('change',e=>{me=e.target.value;lsSet('nye-me',me);all()});
 $('pForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('pName').value.trim();if(!name)return;
 if(!cook){toast('Il manque ta réponse sur la cuisine (le bouton qui bouge compte aussi).');$('arena').scrollIntoView({block:'center'});return}
 const val=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||'',vals=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(i=>i.value);
-const p={name,arr:val('arr'),dep:val('dep'),cook,fled,skills:vals('skills'),diet:$('pDiet').value.trim(),fete:+$('pFete').value,bring:vals('bring'),meal31:val('meal31'),bringOther:$('pBringOther').value.trim(),at:Date.now()};
+const p={name,arr:val('arr'),dep:val('dep'),cook,fled,skills:vals('skills'),diet:$('pDiet').value.trim(),fete:+$('pFete').value,meal31:val('meal31'),courses:val('courses'),at:Date.now()};
 const ok=await w(()=>db.doc('people/'+slug(name)).set(p),'Dossier et votes reçus, merci '+name+' !');if(!ok)return;
 me=name;lsSet('nye-me',me);
 const mv=myVotes();await w(()=>db.doc('votes/'+slug(name)).set({name,acts:{...(mv.acts||{}),...pend.acts},meals:{...(mv.meals||{}),...pend.meals}}));pend={acts:{},meals:{}};
@@ -356,6 +388,11 @@ $('aForm').addEventListener('submit',e=>{e.preventDefault();const title=$('aTitl
 w(async()=>{const r=await db.collection('acts').add({title,desc:$('aDesc').value.trim(),by,at:Date.now()});pend.acts['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('aTitle').value='';$('aDesc').value=''})});
 $('mealForm').addEventListener('submit',e=>{e.preventDefault();const title=$('mealTitle').value.trim();if(!title)return;const by=me||$('pName').value.trim()||'?';
 w(async()=>{const r=await db.collection('meals').add({title,cat:$('mealCat').value,by,at:Date.now()});pend.meals['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('mealTitle').value=''})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-claim]');if(!b)return;if(!need())return;const id=b.dataset.claim,cur=(S.claims.find(c=>c.id===id)||{}).by;
+if(cur&&cur!==me)return;w(()=>cur?db.doc('claims/'+id).delete():db.doc('claims/'+id).set({by:me,at:Date.now()}),cur?'Retiré de ta liste':'Noté, merci !').then(()=>{const ix=S.claims.findIndex(c=>c.id===id);if(cur){if(ix>=0)S.claims.splice(ix,1)}else S.claims.push({id,by:me});rListe();rInfos()})});
+const addL=(title,cat,maison,inp)=>{if(!need())return;w(()=>db.collection('liste').add({title,cat,maison,by:me,at:Date.now()}),'Ajouté à la liste').then(ok=>{if(ok){inp.value='';poll()}})};
+$('maisonForm').addEventListener('submit',e=>{e.preventDefault();const t=$('maisonItem').value.trim();if(t)addL(t,'Maison',true,$('maisonItem'))});
+$('listeForm').addEventListener('submit',e=>{e.preventDefault();const t=$('listeItem').value.trim();if(t)addL(t,$('listeCat').value,false,$('listeItem'))});
 $('maisonSave').addEventListener('click',()=>w(()=>db.doc('info/maison').set({text:$('maison').value,by:me||'?'}),'Note enregistrée'));
 $('mForm').addEventListener('submit',e=>{e.preventDefault();if(!need())return;const text=$('mText').value.trim();if(!text)return;w(()=>db.collection('msgs').add({who:me,text,at:Date.now()})).then(()=>$('mText').value='')});
 
@@ -367,7 +404,7 @@ let last='',failN=0;
 async function poll(){try{const r=await fetch(SB_URL+'/rest/v1/docs?select=path,coll,data',{headers:H});if(!r.ok)throw new Error(r.status);
 const rows=await r.json(),sig=JSON.stringify(rows);failN=0;$('status').textContent='Carnet partagé à jour.';if(sig===last)return;last=sig;
 const by=c=>rows.filter(x=>x.coll===c).map(x=>({id:x.path.split('/')[1],...x.data})).sort((a,b)=>(a.at||0)-(b.at||0));
-S.people=by('people');S.votes=by('votes');S.acts=by('acts');S.meals=by('meals');S.msgs=by('msgs').reverse();
+S.people=by('people');S.votes=by('votes');S.acts=by('acts');S.meals=by('meals');S.liste=by('liste');S.claims=by('claims');S.msgs=by('msgs').reverse();
 const m=rows.find(x=>x.path==='info/maison');S.maison=m?m.data:null;all()}
 catch(e){if(++failN>=2)$('status').textContent='Le carnet partagé ne répond pas. Réessaie dans un moment.'}}
 const send=async(method,q,body)=>{const r=await fetch(SB_URL+'/rest/v1/docs'+q,{method,headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:body&&JSON.stringify(body)});if(!r.ok)throw new Error('écriture refusée ('+r.status+')');setTimeout(poll,150)};
