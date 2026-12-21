@@ -32,7 +32,7 @@ a{color:inherit}
 .deco{position:absolute;pointer-events:none}
 @media(min-width:1100px){.q-wide{grid-column:span 2}}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
-.lrow:last-child{border-bottom:0}.lrow .who2{font-size:14px;opacity:.8}.lrow.taken b{text-decoration:line-through;text-decoration-color:var(--mint);text-decoration-thickness:3px}
+.lrow:last-child{border-bottom:0}.lrow .who2{font-size:14px;opacity:.8}.lrow.taken b{background:linear-gradient(transparent 60%,var(--mint) 60%)}
 .lrow button{padding:8px 14px;font-size:14px;white-space:nowrap}.lrow button.mine{background:var(--mint);color:var(--ink)}
 .lgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:16px}
 .cloud{fill:#e4d6ec}.spark{fill:var(--mint)}
@@ -189,8 +189,8 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <div class="card" style="margin-top:18px"><form class="form" id="mealForm"><label>Ton idée de plat<input id="mealTitle" required maxlength="100" placeholder="ex. le tiramisu de ma tante"></label><label>C'est pour<select id="mealCat"><option>Brunch</option><option>Entrées</option><option selected>Plats</option><option>Desserts</option></select></label><button type="submit">Ajouter</button></form></div>
 </div></section>
 <section class="band" id="liste" style="padding-top:0"><div class="wrap">
-<h2>Étape 4 : qui amène quoi ?</h2>
-<p class="mute" style="max-width:66ch">La liste commune pour ne rien oublier. Clique sur « Je m'en charge » pour prendre un article : c'est enregistré tout de suite, pas besoin du bouton « Envoyer mon dossier ». Choisis d'abord ton prénom en haut de page.</p>
+<h2>Étape 4 : la liste de courses</h2>
+<p class="mute" style="max-width:66ch">La liste de courses commune. Clique sur « J'en veux » pour tout ce qui te fait envie : on saura quoi acheter et en quelle quantité. C'est enregistré tout de suite, pas besoin du bouton « Envoyer mon dossier ». Choisis d'abord ton prénom en haut de page.</p>
 <div class="card" style="margin:18px 0 8px"><h3 style="margin:0 0 4px">Besoin de quoi pour la maison ?</h3><p class="mute" style="margin:0 0 12px">À remplir par le ou la propriétaire des lieux : ce qui manque sur place, pour qu'on n'oublie rien.</p>
 <div id="listeMaison"></div>
 <form class="form" id="maisonForm" style="margin-top:12px"><label>Ce qu'il faut apporter<input id="maisonItem" required maxlength="100" placeholder="ex. draps pour 2 lits doubles, rallonge électrique"></label><button type="submit">Ajouter</button></form></div>
@@ -224,7 +224,7 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <div class="cards" style="margin-top:16px">
 <div class="card"><div class="mute">Adresse</div><div class="big">Rue du Monument<br>26240 Beausemblant</div><p><a href="https://www.openstreetmap.org/search?query=Rue%20du%20Monument%2C%2026240%20Beausemblant" target="_blank" rel="noopener">Voir sur la carte</a></p></div>
 <div class="card"><div class="mute">Dates</div><div class="big">Jeudi 31 déc. vers 20h → samedi 2 janv.</div></div>
-<div class="card"><div class="mute">Liste commune</div><div id="bringSum">Rien de pris pour l'instant.</div></div>
+<div class="card"><div class="mute">Liste de courses : les plus demandés</div><div id="bringSum">Rien de demandé pour l'instant.</div></div>
 <div class="card"><div class="mute">Les courses</div><div id="coursesSum">Pas encore de vote.</div></div>
 </div>
 <div class="card" style="margin-top:16px"><h3>La maison</h3><p class="mute">Chambres, couchages, Wi‑Fi, clés, parking : à compléter par qui sait.</p><textarea id="maison" maxlength="3000"></textarea><div style="margin-top:10px"><button id="maisonSave">Enregistrer</button> <span class="src" id="maisonMeta"></span></div></div>
@@ -249,7 +249,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3400)};
-const S={people:[],votes:[],acts:[],meals:[],msgs:[],exp:[],liste:[],claims:[],maison:null};
+const S={people:[],votes:[],acts:[],meals:[],msgs:[],exp:[],liste:[],wants:[],maison:null};
 let db=null,me=lsGet('nye-me'),cook='';
 
 const MEALS=[
@@ -262,7 +262,6 @@ const LISTE=[
 {cat:'Petit déj',items:['Café','Thé et infusions','Lait','Pain','Beurre','Confiture et pâte à tartiner','Jus de fruits']},
 {cat:'Maison et hygiène',items:['Papier toilette','Essuie‑tout','Sacs poubelle','Liquide vaisselle et éponges','Sel, poivre, huile']},
 {cat:'Jeux et ambiance',items:['Jeux de société','Enceinte','Guirlandes et déco','Déguisements','Appareil photo']},
-{cat:'Raclette du 31',items:['Appareils à raclette','Fromage à raclette','Charcuterie','Pommes de terre','Cornichons et petits oignons']},
 {cat:'Apéro et boissons',items:['Champagne pour minuit','Eaux pétillantes et softs','Glaçons','Chips et biscuits apéro']},
 {cat:'Couchage',items:['Matelas gonflable','Draps et serviettes']}];
 const lid=t=>'l-'+slug(t);
@@ -359,14 +358,13 @@ const c=S.people.filter(p=>p.cook).map(p=>p.name),pl=S.people.filter(p=>p.fled).
 $('cookers').textContent=c.length?c.join(', '):'Personne encore';$('plonge').textContent=pl.length?pl.join(', '):'Personne encore';
 const d=S.people.filter(p=>p.diet);$('diets').innerHTML=d.length?d.map(p=>`<b>${esc(p.name)}</b> : ${esc(p.diet)}`).join('<br>'):'Aucune signalée.';
 const mv=['Raclette','Repas surprise de Béné'].map(o=>{const w=S.people.filter(p=>p.meal31===o).map(p=>p.name);return `<b>${o==='Raclette'?'Raclette':'Repas surprise de Béné'}</b> : ${w.length}${w.length?' ('+esc(w.join(', '))+')':''}`});$('mealVote').innerHTML=S.people.some(p=>p.meal31)?mv.join('<br>'):'Pas encore de vote.';}
-function rListe(){const cl=id=>(S.claims.find(c=>c.id===id)||{}).by||'';
-const row=(id,t,extra)=>{const by=cl(id),mine=by&&by===me;return `<div class="lrow ${by?'taken':''}"><div><b>${esc(t)}</b>${extra?`<div class="who2">${esc(extra)}</div>`:''}<div class="who2">${by?'Pris par '+esc(by):'Personne pour l\'instant'}</div></div>${by&&!mine?'':`<button type="button" class="${mine?'mine':''}" data-claim="${esc(id)}">${mine?'C\'est moi ✓':'Je m\'en charge'}</button>`}</div>`};
+function rListe(){const wl=id=>S.wants.filter(x=>x.item===id).map(x=>x.by);
+const row=(id,t,extra,btn=true)=>{const v=wl(id),mine=v.includes(me);return `<div class="lrow ${v.length?'taken':''}"><div><b>${esc(t)}</b>${extra?`<div class="who2">${esc(extra)}</div>`:''}${btn?`<div class="who2">${v.length?v.length+(v.length>1?' en veulent : ':' en veut : ')+esc(v.join(', ')):'Personne pour l\'instant'}</div>`:''}</div>${btn?`<button type="button" class="${mine?'mine':''}" data-want="${esc(id)}">${mine?'J\'en veux ✓':'J\'en veux'}</button>`:''}</div>`};
 const um=S.liste.filter(x=>!x.maison),mm=S.liste.filter(x=>x.maison);
-$('listeMaison').innerHTML=mm.length?mm.map(x=>row('u-'+x.id,x.title,'Demandé par '+(x.by||'la maison'))).join(''):'<p class="mute" style="margin:0">Rien pour l\'instant.</p>';
+$('listeMaison').innerHTML=mm.length?mm.map(x=>row('u-'+x.id,x.title,'Demandé par '+(x.by||'la maison'),false)).join(''):'<p class="mute" style="margin:0">Rien pour l\'instant.</p>';
 $('listeAll').innerHTML='<div class="lgrid">'+LISTE.map(c=>`<div class="card"><h3 style="margin:0 0 6px">${c.cat}</h3>${[...c.items.map(t=>row(lid(t),t)),...um.filter(x=>x.cat===c.cat).map(x=>row('u-'+x.id,x.title,'Ajouté par '+x.by))].join('')}</div>`).join('')+'</div>';
-const all2=[...LISTE.flatMap(c=>c.items.map(lid)),...S.liste.map(x=>'u-'+x.id)],tk=all2.filter(id=>cl(id)).length;
-const per={};all2.forEach(id=>{const b=cl(id);if(b)(per[b]=per[b]||[]).push(id)});
-$('bringSum').innerHTML=`<b>${tk}</b> sur ${all2.length} articles pris.`+(Object.keys(per).length?'<br>'+Object.entries(per).map(([k,v])=>`${esc(k)} : ${v.length}`).join(' · '):'');
+const items=[...LISTE.flatMap(c=>c.items.map(t=>({id:lid(t),t}))),...um.map(x=>({id:'u-'+x.id,t:x.title}))].map(a=>({...a,n:wl(a.id).length})).filter(a=>a.n).sort((a,b)=>b.n-a.n);
+$('bringSum').innerHTML=items.length?items.slice(0,10).map(a=>`<b>${esc(a.t)}</b> : ${a.n}`).join('<br>')+(items.length>10?`<br>et ${items.length-10} autres`:''):(mm.length?mm.length+' besoin(s) de la maison, rien de demandé encore.':'Rien de demandé pour l\'instant.');
 const c1=S.people.filter(p=>p.courses==='chacun').map(p=>p.name),c2=S.people.filter(p=>p.courses==='bene').map(p=>p.name);
 $('coursesSum').innerHTML=c1.length||c2.length?`<b>Chacun·e ramène un truc</b> : ${c1.length}${c1.length?' ('+esc(c1.join(', '))+')':''}<br><b>Béné fait les courses, on partage</b> : ${c2.length}${c2.length?' ('+esc(c2.join(', '))+')':''}`:'Pas encore de vote.'}
 function rInfos(){const m=S.maison;if(document.activeElement!==$('maison'))$('maison').value=m&&m.text||'';$('maisonMeta').textContent=m&&m.by?'Dernière modif. : '+m.by:''}
@@ -388,8 +386,8 @@ $('aForm').addEventListener('submit',e=>{e.preventDefault();const title=$('aTitl
 w(async()=>{const r=await db.collection('acts').add({title,desc:$('aDesc').value.trim(),by,at:Date.now()});pend.acts['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('aTitle').value='';$('aDesc').value=''})});
 $('mealForm').addEventListener('submit',e=>{e.preventDefault();const title=$('mealTitle').value.trim();if(!title)return;const by=me||$('pName').value.trim()||'?';
 w(async()=>{const r=await db.collection('meals').add({title,cat:$('mealCat').value,by,at:Date.now()});pend.meals['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('mealTitle').value=''})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-claim]');if(!b)return;if(!need())return;const id=b.dataset.claim,cur=(S.claims.find(c=>c.id===id)||{}).by;
-if(cur&&cur!==me)return;w(()=>cur?db.doc('claims/'+id).delete():db.doc('claims/'+id).set({by:me,at:Date.now()}),cur?'Retiré de ta liste':'Noté, merci !').then(()=>{const ix=S.claims.findIndex(c=>c.id===id);if(cur){if(ix>=0)S.claims.splice(ix,1)}else S.claims.push({id,by:me});rListe();rInfos()})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-want]');if(!b)return;if(!need())return;const item=b.dataset.want,key='wants/'+item+'__'+slug(me),had=S.wants.some(x=>x.item===item&&x.by===me);
+w(()=>had?db.doc(key).delete():db.doc(key).set({item,by:me,at:Date.now()}),had?'Retiré':'Noté !').then(ok=>{if(!ok)return;if(had)S.wants=S.wants.filter(x=>!(x.item===item&&x.by===me));else S.wants.push({id:key.slice(6),item,by:me});rListe()})});
 const addL=(title,cat,maison,inp)=>{if(!need())return;w(()=>db.collection('liste').add({title,cat,maison,by:me,at:Date.now()}),'Ajouté à la liste').then(ok=>{if(ok){inp.value='';poll()}})};
 $('maisonForm').addEventListener('submit',e=>{e.preventDefault();const t=$('maisonItem').value.trim();if(t)addL(t,'Maison',true,$('maisonItem'))});
 $('listeForm').addEventListener('submit',e=>{e.preventDefault();const t=$('listeItem').value.trim();if(t)addL(t,$('listeCat').value,false,$('listeItem'))});
@@ -404,7 +402,7 @@ let last='',failN=0;
 async function poll(){try{const r=await fetch(SB_URL+'/rest/v1/docs?select=path,coll,data',{headers:H});if(!r.ok)throw new Error(r.status);
 const rows=await r.json(),sig=JSON.stringify(rows);failN=0;$('status').textContent='Carnet partagé à jour.';if(sig===last)return;last=sig;
 const by=c=>rows.filter(x=>x.coll===c).map(x=>({id:x.path.split('/')[1],...x.data})).sort((a,b)=>(a.at||0)-(b.at||0));
-S.people=by('people');S.votes=by('votes');S.acts=by('acts');S.meals=by('meals');S.liste=by('liste');S.claims=by('claims');S.msgs=by('msgs').reverse();
+S.people=by('people');S.votes=by('votes');S.acts=by('acts');S.meals=by('meals');S.liste=by('liste');S.wants=by('wants');S.msgs=by('msgs').reverse();
 const m=rows.find(x=>x.path==='info/maison');S.maison=m?m.data:null;all()}
 catch(e){if(++failN>=2)$('status').textContent='Le carnet partagé ne répond pas. Réessaie dans un moment.'}}
 const send=async(method,q,body)=>{const r=await fetch(SB_URL+'/rest/v1/docs'+q,{method,headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:body&&JSON.stringify(body)});if(!r.ok)throw new Error('écriture refusée ('+r.status+')');setTimeout(poll,150)};
