@@ -184,10 +184,11 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <p class="mute" style="max-width:66ch">Brunch, entrées, plats et desserts pour les deux jours qui suivent le réveillon. Coche ce qui te fait envie, et ajoute ton idée si elle manque. On fera la liste de courses à partir des plus cochées.</p>
 <div id="meals"></div>
 <div class="card" style="margin-top:18px"><form class="form" id="mealForm"><label>Ton idée de plat<input id="mealTitle" required maxlength="100" placeholder="ex. le tiramisu de ma tante"></label><label>C'est pour<select id="mealCat"><option>Brunch</option><option>Entrées</option><option selected>Plats</option><option>Desserts</option></select></label><button type="submit">Ajouter</button></form></div>
+<div class="center" style="margin-top:34px"><p class="mute" style="margin:0 0 12px">Questionnaire, activités et repas : enregistre tout ici avant de passer à la liste de courses.</p><button type="submit" form="pForm" class="mint" style="font-size:22px;padding:16px 34px;box-shadow:0 6px 0 #3f8f63">Envoyer mon dossier</button></div>
 </div></section>
 <section class="band" id="liste" style="padding-top:0"><div class="wrap">
 <h2>Étape 4 : la liste de courses</h2>
-<p class="mute" style="max-width:66ch">La liste de courses commune. Clique sur « J'en veux » pour tout ce qui te fait envie : on saura quoi acheter et en quelle quantité. C'est enregistré tout de suite, pas besoin du bouton « Envoyer mon dossier ». Choisis d'abord ton prénom en haut de page.</p>
+<p class="mute" style="max-width:66ch">La liste de courses commune. Clique sur « J'en veux » pour tout ce qui te fait envie : on saura quoi acheter et en quelle quantité. C'est enregistré tout de suite. Il suffit d'avoir écrit ton prénom dans le questionnaire.</p>
 <div class="q" style="margin-top:18px"><h3>Les courses, on fait comment ?</h3><p class="h">Une seule réponse, enregistrée avec ton dossier (bouton en bas de page).</p><div class="opts">
 <label class="opt"><input type="radio" name="courses" value="chacun"><span>Chacun·e ramène une partie de la liste</span></label>
 <label class="opt"><input type="radio" name="courses" value="bene"><span>Courses communes faites par Béné, on divise la note</span></label></div></div>
@@ -357,7 +358,7 @@ $('cookers').textContent=c.length?c.join(', '):'Personne encore';$('plonge').tex
 const d=S.people.filter(p=>p.diet);$('diets').innerHTML=d.length?d.map(p=>`<b>${esc(p.name)}</b> : ${esc(p.diet)}`).join('<br>'):'Aucune signalée.';
 const mv=['Raclette','Repas surprise de Béné'].map(o=>{const w=S.people.filter(p=>p.meal31===o).map(p=>p.name);return `<b>${o==='Raclette'?'Raclette':'Repas surprise de Béné'}</b> : ${w.length}${w.length?' ('+esc(w.join(', '))+')':''}`});$('mealVote').innerHTML=S.people.some(p=>p.meal31)?mv.join('<br>'):'Pas encore de vote.';}
 function rListe(){const wl=id=>S.wants.filter(x=>x.item===id).map(x=>x.by);
-const row=(id,t,extra,btn=true)=>{const v=wl(id),mine=v.includes(me);return `<div class="lrow ${v.length?'taken':''}"><div><b>${esc(t)}</b>${extra?`<div class="who2">${esc(extra)}</div>`:''}${btn?`<div class="who2">${v.length?v.length+(v.length>1?' en veulent : ':' en veut : ')+esc(v.join(', ')):'Personne pour l\'instant'}</div>`:''}</div>${btn?`<button type="button" class="${mine?'mine':''}" data-want="${esc(id)}">${mine?'J\'en veux ✓':'J\'en veux'}</button>`:''}</div>`};
+const row=(id,t,extra,btn=true)=>{const v=wl(id),nm=me||$('pName').value.trim(),mine=!!nm&&v.includes(nm);return `<div class="lrow ${v.length?'taken':''}"><div><b>${esc(t)}</b>${extra?`<div class="who2">${esc(extra)}</div>`:''}${btn?`<div class="who2">${v.length?v.length+(v.length>1?' en veulent : ':' en veut : ')+esc(v.join(', ')):'Personne pour l\'instant'}</div>`:''}</div>${btn?`<button type="button" class="${mine?'mine':''}" data-want="${esc(id)}">${mine?'J\'en veux ✓':'J\'en veux'}</button>`:''}</div>`};
 const um=S.liste.filter(x=>!x.maison),mm=S.liste.filter(x=>x.maison);
 $('listeMaison').innerHTML=mm.length?mm.map(x=>row('u-'+x.id,x.title,'Demandé par '+(x.by||'la maison'),false)).join(''):'<p class="mute" style="margin:0">Rien pour l\'instant.</p>';
 $('listeAll').innerHTML='<div class="lgrid">'+LISTE.map(c=>`<div class="card"><h3 style="margin:0 0 6px">${c.cat}</h3>${[...c.items.map(t=>row(lid(t),t)),...um.filter(x=>x.cat===c.cat).map(x=>row('u-'+x.id,x.title,'Ajouté par '+x.by))].join('')}</div>`).join('')+'</div>';
@@ -378,15 +379,16 @@ const p={name,arr:val('arr'),dep:val('dep'),cook,fled,skills:vals('skills'),diet
 const ok=await w(()=>db.doc('people/'+slug(name)).set(p),'Dossier et votes reçus, merci '+name+' !');if(!ok)return;
 me=name;lsSet('nye-me',me);
 const mv=myVotes();await w(()=>db.doc('votes/'+slug(name)).set({name,acts:{...(mv.acts||{}),...pend.acts},meals:{...(mv.meals||{}),...pend.meals}}));pend={acts:{},meals:{}};
-all();location.hash='reponses'});
+all();location.hash=(e.submitter&&e.submitter.closest('#repas'))?'liste':'reponses'});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.k){pend[t.dataset.k][t.dataset.id]=t.checked;t.closest('.act').classList.toggle('on',t.checked);pendInfo()}});
 $('aForm').addEventListener('submit',e=>{e.preventDefault();const title=$('aTitle').value.trim();if(!title)return;const by=me||$('pName').value.trim()||'?';
 w(async()=>{const r=await db.collection('acts').add({title,desc:$('aDesc').value.trim(),by,at:Date.now()});pend.acts['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('aTitle').value='';$('aDesc').value=''})});
 $('mealForm').addEventListener('submit',e=>{e.preventDefault();const title=$('mealTitle').value.trim();if(!title)return;const by=me||$('pName').value.trim()||'?';
 w(async()=>{const r=await db.collection('meals').add({title,cat:$('mealCat').value,by,at:Date.now()});pend.meals['u-'+r.id]=true;pendInfo()},'Ajoutée à la liste et cochée pour toi').then(()=>{$('mealTitle').value=''})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-want]');if(!b)return;if(!need())return;const item=b.dataset.want,key='wants/'+item+'__'+slug(me),had=S.wants.some(x=>x.item===item&&x.by===me);
-w(()=>had?db.doc(key).delete():db.doc(key).set({item,by:me,at:Date.now()}),had?'Retiré':'Noté !').then(ok=>{if(!ok)return;if(had)S.wants=S.wants.filter(x=>!(x.item===item&&x.by===me));else S.wants.push({id:key.slice(6),item,by:me});rListe()})});
-const addL=(title,cat,maison,inp)=>{if(!need())return;w(()=>db.collection('liste').add({title,cat,maison,by:me,at:Date.now()}),'Ajouté à la liste').then(ok=>{if(ok){inp.value='';poll()}})};
+const who=()=>me||$('pName').value.trim();const needW=()=>{if(who())return true;toast('Indique d\'abord ton prénom en haut du questionnaire.');location.hash='questionnaire';return false};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-want]');if(!b)return;if(!needW())return;const nm=who(),item=b.dataset.want,key='wants/'+item+'__'+slug(nm),had=S.wants.some(x=>x.item===item&&x.by===nm);
+w(()=>had?db.doc(key).delete():db.doc(key).set({item,by:nm,at:Date.now()}),had?'Retiré':'Noté !').then(ok=>{if(!ok)return;if(had)S.wants=S.wants.filter(x=>!(x.item===item&&x.by===nm));else S.wants.push({id:key.slice(6),item,by:nm});rListe()})});
+const addL=(title,cat,maison,inp)=>{if(!needW())return;w(()=>db.collection('liste').add({title,cat,maison,by:who(),at:Date.now()}),'Ajouté à la liste').then(ok=>{if(ok){inp.value='';poll()}})};
 $('maisonForm').addEventListener('submit',e=>{e.preventDefault();const t=$('maisonItem').value.trim();if(t)addL(t,'Maison',true,$('maisonItem'))});
 $('listeForm').addEventListener('submit',e=>{e.preventDefault();const t=$('listeItem').value.trim();if(t)addL(t,$('listeCat').value,false,$('listeItem'))});
 $('maisonSave').addEventListener('click',()=>w(()=>db.doc('info/maison').set({text:$('maison').value,by:me||'?'}),'Note enregistrée'));
