@@ -159,10 +159,7 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <div class="arena" id="arena"><button type="button" class="mint" id="cookYes">Je veux participer</button><button type="button" class="ghost" id="cookNo">Je suis nul·le en cuisine</button></div>
 <div id="cookMsg" aria-live="polite"></div></div>
 <div class="q"><h3>Ta spécialité</h3><p class="h">Plusieurs choix possibles.</p><span id="skills" class="opts"></span></div>
-<div class="q"><h3>Les courses, on fait comment ?</h3><p class="h">Une seule réponse. La liste commune est plus bas, étape 4.</p><div class="opts">
-<label class="opt"><input type="radio" name="courses" value="chacun"><span>Chacun·e ramène quelque chose de la liste</span></label>
-<label class="opt"><input type="radio" name="courses" value="bene"><span>Béné fait les courses et on partage la note</span></label></div></div>
-<div class="q q-wide"><h3>Ton niveau de fête</h3><p class="h" id="feteTxt">Curseur au milieu : raisonnable mais motivé·e.</p><input type="range" id="pFete" min="1" max="5" value="3" aria-describedby="feteTxt"><div class="fete"><span>Tisane à 22h</span><span>Dernier·e debout</span></div></div>
+<div class="q" style="grid-column:1/-1"><h3>Ton niveau de fête</h3><p class="h" id="feteTxt">Curseur au milieu : raisonnable mais motivé·e.</p><input type="range" id="pFete" min="1" max="5" value="3" aria-describedby="feteTxt"><div class="fete"><span>Tisane à 22h</span><span>Dernier·e debout</span></div></div>
 </div>
 </form>
 </div></section>
@@ -191,6 +188,9 @@ On a la maison, on a la date, on a même du champagne en idée. Ce qui nous manq
 <section class="band" id="liste" style="padding-top:0"><div class="wrap">
 <h2>Étape 4 : la liste de courses</h2>
 <p class="mute" style="max-width:66ch">La liste de courses commune. Clique sur « J'en veux » pour tout ce qui te fait envie : on saura quoi acheter et en quelle quantité. C'est enregistré tout de suite, pas besoin du bouton « Envoyer mon dossier ». Choisis d'abord ton prénom en haut de page.</p>
+<div class="q" style="margin-top:18px"><h3>Les courses, on fait comment ?</h3><p class="h">Une seule réponse, enregistrée avec ton dossier (bouton en bas de page).</p><div class="opts">
+<label class="opt"><input type="radio" name="courses" value="chacun"><span>Chacun·e ramène une partie de la liste</span></label>
+<label class="opt"><input type="radio" name="courses" value="bene"><span>Courses communes faites par Béné, on divise la note</span></label></div></div>
 <div class="card" style="margin:18px 0 8px"><h3 style="margin:0 0 4px">Besoin de quoi pour la maison ?</h3><p class="mute" style="margin:0 0 12px">À remplir par le ou la propriétaire des lieux : ce qui manque sur place, pour qu'on n'oublie rien.</p>
 <div id="listeMaison"></div>
 <form class="form" id="maisonForm" style="margin-top:12px"><label>Ce qu'il faut apporter<input id="maisonItem" required maxlength="100" placeholder="ex. draps pour 2 lits doubles, rallonge électrique"></label><button type="submit">Ajouter</button></form></div>
@@ -366,7 +366,7 @@ $('listeAll').innerHTML='<div class="lgrid">'+LISTE.map(c=>`<div class="card"><h
 const items=[...LISTE.flatMap(c=>c.items.map(t=>({id:lid(t),t}))),...um.map(x=>({id:'u-'+x.id,t:x.title}))].map(a=>({...a,n:wl(a.id).length})).filter(a=>a.n).sort((a,b)=>b.n-a.n);
 $('bringSum').innerHTML=items.length?items.slice(0,10).map(a=>`<b>${esc(a.t)}</b> : ${a.n}`).join('<br>')+(items.length>10?`<br>et ${items.length-10} autres`:''):(mm.length?mm.length+' besoin(s) de la maison, rien de demandé encore.':'Rien de demandé pour l\'instant.');
 const c1=S.people.filter(p=>p.courses==='chacun').map(p=>p.name),c2=S.people.filter(p=>p.courses==='bene').map(p=>p.name);
-$('coursesSum').innerHTML=c1.length||c2.length?`<b>Chacun·e ramène un truc</b> : ${c1.length}${c1.length?' ('+esc(c1.join(', '))+')':''}<br><b>Béné fait les courses, on partage</b> : ${c2.length}${c2.length?' ('+esc(c2.join(', '))+')':''}`:'Pas encore de vote.'}
+$('coursesSum').innerHTML=c1.length||c2.length?`<b>Chacun·e ramène une partie</b> : ${c1.length}${c1.length?' ('+esc(c1.join(', '))+')':''}<br><b>Courses par Béné, on divise la note</b> : ${c2.length}${c2.length?' ('+esc(c2.join(', '))+')':''}`:'Pas encore de vote.'}
 function rInfos(){const m=S.maison;if(document.activeElement!==$('maison'))$('maison').value=m&&m.text||'';$('maisonMeta').textContent=m&&m.by?'Dernière modif. : '+m.by:''}
 function rMsgs(){$('msgs').innerHTML=S.msgs.length?S.msgs.map(m=>`<div class="msg"><b>${esc(m.who)}</b> <span class="src">${m.at?new Date(m.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''}</span><div style="white-space:pre-wrap">${esc(m.text)}</div></div>`).join(''):'<p class="mute">Le mur est vide. Premier message ?</p>'}
 const all=()=>{rMe();rWho();rActs();rMeals();rListe();rInfos();rMsgs()};all();
